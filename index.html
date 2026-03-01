@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#00c8ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="U1 Gids">
+<meta name="description" content="Volledige interactieve gids voor de Snapmaker U1 3D-printer">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>Snapmaker U1 — Interactieve Gids</title>
+<title>Snapmaker U1 — Volledige Interactieve Gids</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09111f;--bg2:#0d1828;--bg3:#111f35;--card:#152035;--card2:#1a2845;
+  --border:rgba(0,180,255,.13);--border2:rgba(0,180,255,.25);
+  --cyan:#00c8ff;--green:#00e5a0;--orange:#ff7340;--yellow:#ffd060;
+  --red:#ff3d5a;--purple:#a855f7;--blue:#3b82f6;--teal:#2dd4bf;
+  --text:#d8e8f8;--muted:#5a7090;--mono:'DM Mono',monospace;--sans:'Outfit',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,180,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,.03) 1px,transparent 1px);background-size:36px 36px;pointer-events:none;z-index:0}
+
+/* LAYOUT */
+.layout{display:flex;min-height:100vh;position:relative;z-index:1}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:230px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:200;overflow-y:auto}
+.main{margin-left:230px;flex:1;padding:32px 36px 80px;max-width:1100px}
+.sidebar::-webkit-scrollbar{width:4px}.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* SIDEBAR */
+.sb-logo{padding:22px 20px 18px;border-bottom:1px solid var(--border)}
+.sb-logo h1{font-size:15px;font-weight:800;color:var(--cyan);letter-spacing:1px}
+.sb-logo p{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:.5px}
+.sb-section{padding:14px 16px 4px;font-size:9px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 20px;cursor:pointer;font-size:12.5px;color:var(--muted);border-left:2px solid transparent;transition:all .18s;text-decoration:none}
+.sb-item:hover,.sb-item.active{color:var(--cyan);background:rgba(0,200,255,.06);border-left-color:var(--cyan)}
+.sb-item .icon{font-size:14px;width:18px;text-align:center}
+.sb-badge{margin-left:auto;background:var(--cyan);color:#000;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px}
+
+/* SECTIONS */
+.section{display:none;animation:fadeIn .3s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* HEADERS */
+.page-title{font-size:28px;font-weight:800;color:var(--cyan);margin-bottom:4px;letter-spacing:-.5px}
+.page-sub{font-size:14px;color:var(--muted);margin-bottom:28px}
+.section-title{font-size:18px;font-weight:700;color:var(--text);margin:32px 0 14px;display:flex;align-items:center;gap:10px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border2)}
+.sub-title{font-size:14px;font-weight:600;color:var(--cyan);margin:20px 0 10px}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.card-grid{display:grid;gap:14px}
+.card-grid.cols2{grid-template-columns:1fr 1fr}
+.card-grid.cols3{grid-template-columns:1fr 1fr 1fr}
+.card-grid.cols4{grid-template-columns:repeat(4,1fr)}
+
+/* TABS */
+.tabs{display:flex;gap:4px;background:var(--bg3);border-radius:10px;padding:4px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .18s;border:none;background:none}
+.tab.active,.tab:hover{background:var(--card2);color:var(--cyan)}
+.tab-content{display:none}.tab-content.active{display:block}
+
+/* FORM CONTROLS */
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px;font-weight:500}
+input[type=text],input[type=date],input[type=number],select,textarea{
+  width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;
+  color:var(--text);font-family:var(--sans);font-size:13px;padding:9px 13px;outline:none;transition:border .18s}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,200,255,.1)}
+textarea{min-height:70px;resize:vertical}
+select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a7090' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+.form-row{display:grid;gap:14px;margin-bottom:14px}
+.form-row.cols2{grid-template-columns:1fr 1fr}
+.form-row.cols3{grid-template-columns:1fr 1fr 1fr}
+
+/* SLIDER */
+.slider-wrap{margin-bottom:14px}
+.slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.slider-val{font-family:var(--mono);font-size:13px;color:var(--cyan);background:var(--bg3);padding:2px 8px;border-radius:5px;border:1px solid var(--border2)}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;background:var(--bg3);border:1px solid var(--border2);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--cyan);cursor:pointer;border:2px solid var(--bg);box-shadow:0 0 6px rgba(0,200,255,.4)}
+
+/* CHECKBOX */
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.check-item:last-child{border-bottom:none}
+.check-item input[type=checkbox]{width:16px;height:16px;margin-top:2px;accent-color:var(--cyan);cursor:pointer;flex-shrink:0}
+.check-item .check-label{font-size:13px;color:var(--text);line-height:1.5}
+.check-item .check-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.check-item.done .check-label{text-decoration:line-through;color:var(--muted)}
+
+/* BADGES / TAGS */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;letter-spacing:.5px;text-transform:uppercase}
+.badge-cyan{background:rgba(0,200,255,.15);color:var(--cyan);border:1px solid rgba(0,200,255,.3)}
+.badge-green{background:rgba(0,229,160,.15);color:var(--green);border:1px solid rgba(0,229,160,.3)}
+.badge-orange{background:rgba(255,115,64,.15);color:var(--orange);border:1px solid rgba(255,115,64,.3)}
+.badge-red{background:rgba(255,61,90,.15);color:var(--red);border:1px solid rgba(255,61,90,.3)}
+.badge-purple{background:rgba(168,85,247,.15);color:var(--purple);border:1px solid rgba(168,85,247,.3)}
+.badge-yellow{background:rgba(255,208,96,.15);color:var(--yellow);border:1px solid rgba(255,208,96,.3)}
+
+/* RISK METER */
+.risk-meter{background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:18px;margin-top:16px}
+.risk-bar-wrap{height:18px;background:var(--bg);border-radius:9px;overflow:hidden;margin:10px 0 6px;border:1px solid var(--border)}
+.risk-bar{height:100%;border-radius:9px;transition:width .5s ease,background .5s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:10px;font-weight:700;color:#000}
+.risk-score{font-size:38px;font-weight:800;font-family:var(--mono);letter-spacing:-2px}
+
+/* FILAMENT CARD */
+.fil-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;cursor:pointer;transition:border-color .2s}
+.fil-card:hover{border-color:var(--border2)}
+.fil-header{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.fil-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.fil-name{font-weight:700;font-size:14px;flex:1}
+.fil-level{font-size:11px;color:var(--muted)}
+.fil-body{padding:16px 18px;display:none}
+.fil-body.open{display:block}
+.fil-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.fil-spec{background:var(--bg3);border-radius:8px;padding:10px 12px;border:1px solid var(--border)}
+.fil-spec-label{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px}
+.fil-spec-val{font-size:14px;font-weight:600;font-family:var(--mono);color:var(--cyan)}
+
+/* TROUBLE CARD */
+.trouble-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.trouble-header{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;transition:background .18s}
+.trouble-header:hover{background:var(--card2)}
+.trouble-icon{font-size:20px}
+.trouble-title{font-weight:600;font-size:14px;flex:1}
+.trouble-arrow{font-size:12px;color:var(--muted);transition:transform .2s}
+.trouble-card.open .trouble-arrow{transform:rotate(180deg)}
+.trouble-body{display:none;padding:0 16px 14px;border-top:1px solid var(--border)}
+.trouble-card.open .trouble-body{display:block}
+.cause-list,.fix-list{margin:10px 0}
+.cause-list li,.fix-list li{font-size:13px;padding:4px 0;padding-left:20px;position:relative;color:var(--text);line-height:1.5}
+.cause-list li::before{content:'⚠';position:absolute;left:0;color:var(--yellow);font-size:11px;top:5px}
+.fix-list li::before{content:'✓';position:absolute;left:0;color:var(--green);font-size:12px;top:4px}
+
+/* LOG TABLE */
+.log-table{width:100%;border-collapse:collapse}
+.log-table th{background:var(--bg3);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:10px 12px;text-align:left;border-bottom:1px solid var(--border2)}
+.log-table td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.log-table tr:hover td{background:var(--card2)}
+.log-table input[type=text],.log-table input[type=date],.log-table select{padding:5px 9px;font-size:12px}
+
+/* MAINTENANCE */
+.maint-freq{border-radius:10px;overflow:hidden;margin-bottom:12px}
+.maint-freq-header{padding:11px 16px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.maint-freq-body{display:none;background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px}
+.maint-freq.open .maint-freq-body{display:block}
+.maint-item{display:flex;align-items:flex-start;gap:12px;padding:11px 16px;border-bottom:1px solid var(--border);transition:background .15s}
+.maint-item:last-child{border-bottom:none}
+.maint-item:hover{background:var(--card2)}
+.maint-item input[type=checkbox]{margin-top:3px;accent-color:var(--cyan);width:15px;height:15px;flex-shrink:0;cursor:pointer}
+.maint-item-info{flex:1}
+.maint-item-title{font-size:13px;font-weight:500}
+.maint-item-tip{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* STAT BOXES */
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.stat-num{font-size:30px;font-weight:800;font-family:var(--mono);color:var(--cyan);line-height:1}
+.stat-label{font-size:11px;color:var(--muted);margin-top:4px;font-weight:500}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .18s}
+.btn-primary{background:var(--cyan);color:#000}.btn-primary:hover{background:#33daff;box-shadow:0 0 16px rgba(0,200,255,.35)}
+.btn-ghost{background:transparent;color:var(--cyan);border:1px solid var(--border2)}.btn-ghost:hover{background:rgba(0,200,255,.08)}
+.btn-danger{background:rgba(255,61,90,.15);color:var(--red);border:1px solid rgba(255,61,90,.3)}.btn-danger:hover{background:rgba(255,61,90,.25)}
+.btn-green{background:var(--green);color:#000}.btn-green:hover{background:#33ffbb}
+
+/* INFO BOX */
+.info-box{border-radius:10px;padding:14px 16px;margin:12px 0;font-size:13px;display:flex;gap:12px;align-items:flex-start;line-height:1.6}
+.info-box.info{background:rgba(0,200,255,.07);border:1px solid rgba(0,200,255,.2);color:var(--text)}
+.info-box.warn{background:rgba(255,208,96,.07);border:1px solid rgba(255,208,96,.25);color:var(--text)}
+.info-box.danger{background:rgba(255,61,90,.07);border:1px solid rgba(255,61,90,.25);color:var(--text)}
+.info-box.success{background:rgba(0,229,160,.07);border:1px solid rgba(0,229,160,.25);color:var(--text)}
+.info-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+
+/* WIKI LINKS */
+.wiki-link{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;text-decoration:none;color:var(--text);transition:all .18s}
+.wiki-link:hover{border-color:var(--cyan);background:var(--card2);color:var(--cyan)}
+.wiki-link .wl-icon{font-size:22px;width:36px;text-align:center}
+.wiki-link .wl-info{flex:1}
+.wiki-link .wl-title{font-weight:600;font-size:14px}
+.wiki-link .wl-url{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.wiki-link .wl-arrow{color:var(--muted);font-size:12px}
+
+/* PROGRESS */
+.progress-wrap{background:var(--bg3);border-radius:6px;height:8px;overflow:hidden;margin:6px 0}
+.progress-bar{height:100%;border-radius:6px;transition:width .4s ease}
+
+/* SCENARIO GRID */
+.scenario-panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:700px){.scenario-panel,.card-grid.cols2,.card-grid.cols3,.card-grid.cols4,.form-row.cols2,.form-row.cols3,.fil-specs{grid-template-columns:1fr}.sidebar{width:100%;position:relative}.main{margin-left:0}.scenario-panel{grid-template-columns:1fr}}
+
+/* SLICER TABLE */
+.slicer-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.slicer-tbl th{background:var(--bg3);color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:9px 10px;text-align:center;border:1px solid var(--border)}
+.slicer-tbl td{padding:8px 10px;border:1px solid var(--border);text-align:center;vertical-align:middle}
+.slicer-tbl tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.slicer-tbl .row-label{text-align:left;font-weight:600;color:var(--text);background:var(--bg3)!important}
+.slicer-tbl td.hi{color:var(--cyan);font-weight:600}
+
+/* STEP */
+.step{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--cyan);color:#000;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-body{flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.step-title{font-weight:700;margin-bottom:4px;font-size:14px}
+.step-text{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* TOOLTIP */
+[data-tip]{position:relative;cursor:help}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#1e2a4a;color:var(--text);font-size:11px;padding:6px 10px;border-radius:7px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;z-index:999;border:1px solid var(--border2);max-width:220px;white-space:normal;text-align:center}
+[data-tip]:hover::after{opacity:1}
+
+/* WELCOME */
+.hero{background:linear-gradient(135deg,var(--bg3),var(--card2));border:1px solid var(--border2);border-radius:16px;padding:32px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::before{content:'U1';position:absolute;right:-20px;top:-20px;font-size:140px;font-weight:900;color:rgba(0,200,255,.04);font-family:var(--mono);line-height:1;pointer-events:none}
+.hero h1{font-size:32px;font-weight:900;color:var(--cyan);letter-spacing:-1px;margin-bottom:6px}
+.hero p{font-size:15px;color:var(--muted);max-width:600px;line-height:1.7}
+.hero-badges{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--cyan)}
+
+
+/* ── MOBILE / PWA OPTIMISATIONS ── */
+@media (max-width: 768px) {
+  .sidebar { 
+    position: fixed; left: 0; top: auto; bottom: 0; 
+    width: 100%; height: 64px; flex-direction: row; 
+    border-right: none; border-top: 1px solid var(--border); 
+    padding: 0; overflow-x: auto; overflow-y: hidden;
+    z-index: 300;
+  }
+  .sb-logo { display: none; }
+  .sb-section { display: none; }
+  .sb-item { 
+    flex-direction: column; gap: 2px; padding: 8px 14px; 
+    font-size: 9px; white-space: nowrap; border-left: none;
+    border-top: 2px solid transparent; min-width: 60px;
+    justify-content: center; align-items: center;
+  }
+  .sb-item.active, .sb-item:hover { border-top-color: var(--cyan); border-left: none; }
+  .sb-item .icon { font-size: 18px; }
+  .sb-badge { display: none; }
+  .sidebar > div:last-child { display: none; }
+  .main { 
+    margin-left: 0; margin-bottom: 64px; 
+    padding: 16px 14px 24px; 
+  }
+  .card-grid.cols4 { grid-template-columns: 1fr 1fr; }
+  .card-grid.cols3 { grid-template-columns: 1fr 1fr; }
+  .scenario-panel { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 24px; }
+  .hero::before { display: none; }
+  .page-title { font-size: 20px; }
+  .slicer-tbl { font-size: 10px; }
+  .slicer-tbl th, .slicer-tbl td { padding: 5px 6px; }
+  .fil-specs { grid-template-columns: 1fr 1fr; }
+  .form-row.cols3 { grid-template-columns: 1fr 1fr; }
+  .tabs { overflow-x: auto; flex-wrap: nowrap; }
+  .tab { white-space: nowrap; }
+}
+
+/* Install banner */
+#install-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  background: linear-gradient(90deg, #0d1828, #1e2440);
+  border-bottom: 1px solid var(--border2);
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; font-size: 13px;
+  transform: translateY(-100%); transition: transform .3s ease;
+}
+#install-banner.show { transform: translateY(0); }
+#install-banner .ib-icon { font-size: 24px; }
+#install-banner .ib-text { flex: 1; line-height: 1.4; }
+#install-banner .ib-title { font-weight: 700; color: var(--cyan); }
+#install-banner .ib-sub { font-size: 11px; color: var(--muted); }
+#install-banner .ib-btn { background: var(--cyan); color: #000; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }
+#install-banner .ib-close { background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 4px 8px; }
+
+/* Offline indicator */
+#offline-bar {
+  position: fixed; bottom: 64px; left: 0; right: 0; z-index: 9998;
+  background: var(--orange); color: #000; text-align: center;
+  padding: 6px; font-size: 12px; font-weight: 700;
+  display: none;
+}
+@media (min-width: 769px) {
+  #offline-bar { bottom: 0; }
+}
+
+/* Safe area for notch/home bar */
+.main { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+
+/* PRINT */
+@media print{.sidebar,.btn{display:none!important}.main{margin-left:0!important}.section{display:block!important}}
+</style>
+</head>
+<body>
+
+<!-- PWA Install Banner -->
+<div id="install-banner">
+  <span class="ib-icon">⚙️</span>
+  <div class="ib-text">
+    <div class="ib-title">Installeer de U1 Gids App</div>
+    <div class="ib-sub">Werkt offline • Voeg toe aan startscherm</div>
+  </div>
+  <button class="ib-btn" id="install-btn">Installeer</button>
+  <button class="ib-close" id="install-close">✕</button>
+</div>
+<div id="offline-bar">📵 Offline — app werkt lokaal verder</div>
+
+<div class="layout">
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <h1>⚙ SNAPMAKER U1</h1>
+    <p>Volledige Interactieve Gids</p>
+  </div>
+  <div class="sb-section">Introductie</div>
+  <a class="sb-item active" onclick="nav('welcome')" href="#"><span class="icon">🏠</span>Welkom & Overzicht</a>
+  <a class="sb-item" onclick="nav('beginner')" href="#"><span class="icon">🚀</span>Beginnersgids</a>
+  <a class="sb-item" onclick="nav('onderdelen')" href="#"><span class="icon">🔩</span>Onderdelen & Begrippen</a>
+  <div class="sb-section">Configuratie</div>
+  <a class="sb-item" onclick="nav('config')" href="#"><span class="icon">🖨</span>Printerconfiguratie</a>
+  <a class="sb-item" onclick="nav('filamenten')" href="#"><span class="icon">🧵</span>Filamenten <span class="sb-badge">11</span></a>
+  <a class="sb-item" onclick="nav('scenario')" href="#"><span class="icon">🌡</span>Scenario & Risico</a>
+  <div class="sb-section">Printen</div>
+  <a class="sb-item" onclick="nav('model')" href="#"><span class="icon">📐</span>Model Eigenschappen</a>
+  <a class="sb-item" onclick="nav('slicer')" href="#"><span class="icon">⚡</span>Slicer Instellingen</a>
+  <div class="sb-section">Beheer</div>
+  <a class="sb-item" onclick="nav('trouble')" href="#"><span class="icon">🔧</span>Troubleshooting</a>
+  <a class="sb-item" onclick="nav('logboek')" href="#"><span class="icon">📋</span>Printlogboek</a>
+  <a class="sb-item" onclick="nav('onderhoud')" href="#"><span class="icon">🛠</span>Onderhoud</a>
+  <a class="sb-item" onclick="nav('wiki')" href="#"><span class="icon">🌐</span>Wiki & Links</a>
+  <div style="padding:16px 20px;margin-top:auto;border-top:1px solid var(--border)">
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="window.print()">🖨 Afdrukken / PDF</button>
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main class="main">
+
+<!-- ════ WELKOM ════ -->
+<div class="section active" id="sec-welcome">
+  <div class="hero">
+    <h1>Snapmaker U1</h1>
+    <p>Jouw complete interactieve gids voor de Snapmaker U1 3D-printer — van eerste print tot geavanceerde instellingen. Gebruik het navigatiemenu links om door de secties te bladeren.</p>
+    <div class="hero-badges">
+      <span class="badge badge-cyan">11 Filamenten</span>
+      <span class="badge badge-green">Risico-calculator</span>
+      <span class="badge badge-orange">Printlogboek</span>
+      <span class="badge badge-purple">Onderhoud</span>
+      <span class="badge badge-yellow">Beginnersgids</span>
+    </div>
+  </div>
+  <div class="card-grid cols4" style="margin-bottom:24px">
+    <div class="stat-box"><div class="stat-num" id="log-count">0</div><div class="stat-label">Prints gelogd</div></div>
+    <div class="stat-box"><div class="stat-num" id="maint-count">0</div><div class="stat-label">Onderhoudstaken ✓</div></div>
+    <div class="stat-box"><div class="stat-num">11</div><div class="stat-label">Filamenten gedekt</div></div>
+    <div class="stat-box"><div class="stat-num">9</div><div class="stat-label">Secties</div></div>
+  </div>
+  <div class="section-title">Snelstart</div>
+  <div class="card-grid cols3">
+    <div class="card" onclick="nav('beginner')" style="cursor:pointer;transition:border .2s" onmouseenter="this.style.borderColor='var(--cyan)'" onmouseleave="this.style.borderColor='var(--border)'">
+      <div style="font-size:28px;margin-bottom:8px">🚀</div>
+      <div style="font-weight:700;margin-bottom:4px">Eerste Print</div>
+      <div style="font-size:12px;color:var(--muted)">Nog nooit geprint? Begin hier. Stap-voor-stap gids.</div>
+    </div>
+    <div class="card" onclick="nav('filamenten')" style="cursor:pointer;transition:border .2s" onmouseenter="this.style.borderColor='var(--cyan)'" onmouseleave="this.style.borderColor='var(--border)'">
+      <div style="font-size:28px;margin-bottom:8px">🧵</div>
+      <div style="font-weight:700;margin-bottom:4px">Filament Kiezen</div>
+      <div style="font-size:12px;color:var(--muted)">PLA, PETG, ABS, TPU en 7 anderen met alle specs.</div>
+    </div>
+    <div class="card" onclick="nav('scenario')" style="cursor:pointer;transition:border .2s" onmouseenter="this.style.borderColor='var(--cyan)'" onmouseleave="this.style.borderColor='var(--border)'">
+      <div style="font-size:28px;margin-bottom:8px">🌡</div>
+      <div style="font-weight:700;margin-bottom:4px">Risico Check</div>
+      <div style="font-size:12px;color:var(--muted)">Bereken je printrisico op basis van omgeving en materiaal.</div>
+    </div>
+  </div>
+  <div class="section-title">Over de Snapmaker U1</div>
+  <div class="card">
+    <p style="font-size:13px;line-height:1.8;color:var(--muted)">
+      De <strong style="color:var(--text)">Snapmaker U1</strong> is een FDM 3D-printer (Fused Deposition Modeling) die een plastic draad — filament — verhit tot het vloeibaar wordt en dit laag voor laag opbouwt tot een 3D-object. Met een printvolume van <strong style="color:var(--cyan)">220 × 220 × 220 mm</strong>, een all-metal hotend tot <strong style="color:var(--cyan)">300°C</strong>, een verwarmbaar PEI-bed en Wi-Fi-connectiviteit is de U1 geschikt voor een breed scala aan materialen en toepassingen.
+    </p>
+    <div class="info-box info" style="margin-top:12px"><span class="info-icon">💡</span><span>Begin altijd met PLA als je nieuw bent. Het is het eenvoudigste filament en vergeeft kleine fouten in instellingen.</span></div>
+  </div>
+</div>
+
+<!-- ════ BEGINNER ════ -->
+<div class="section" id="sec-beginner">
+  <div class="page-title">🚀 Beginnersgids</div>
+  <div class="page-sub">Jouw eerste print — stap voor stap</div>
+  <div class="info-box success"><span class="info-icon">✅</span><span>Vink elke stap af als je hem hebt voltooid. Je voortgang wordt bijgehouden.</span></div>
+  <div id="steps-container"></div>
+  <div style="margin-top:16px;display:flex;gap:10px;align-items:center">
+    <button class="btn btn-ghost" onclick="resetSteps()">↺ Reset stappen</button>
+    <span id="steps-progress" style="font-size:13px;color:var(--muted)"></span>
+  </div>
+</div>
+
+<!-- ════ ONDERDELEN ════ -->
+<div class="section" id="sec-onderdelen">
+  <div class="page-title">🔩 Onderdelen & Begrippen</div>
+  <div class="page-sub">Wat is wat op de Snapmaker U1?</div>
+  <div class="sub-title">Onderdelen van de printer</div>
+  <div id="onderdelen-grid" class="card-grid cols2"></div>
+  <div class="section-title">Begrippenlijst</div>
+  <div id="begrippen-list"></div>
+</div>
+
+<!-- ════ CONFIG ════ -->
+<div class="section" id="sec-config">
+  <div class="page-title">🖨 Printerconfiguratie</div>
+  <div class="page-sub">Stel je printer in voor optimale resultaten</div>
+  <div class="section-title">Specificaties Snapmaker U1</div>
+  <div class="card-grid cols4" style="margin-bottom:20px">
+    <div class="stat-box"><div class="stat-num" style="font-size:18px">220³</div><div class="stat-label">mm Printvolume</div></div>
+    <div class="stat-box"><div class="stat-num" style="font-size:18px">300°C</div><div class="stat-label">Max Nozzle Temp</div></div>
+    <div class="stat-box"><div class="stat-num" style="font-size:18px">110°C</div><div class="stat-label">Max Bed Temp</div></div>
+    <div class="stat-box"><div class="stat-num" style="font-size:18px">1.75</div><div class="stat-label">mm Filament Ø</div></div>
+  </div>
+  <div class="tabs" id="config-tabs">
+    <button class="tab active" onclick="switchTab('config','nozzle')">🔩 Nozzle</button>
+    <button class="tab" onclick="switchTab('config','bed')">🛏 Bed & Hechting</button>
+    <button class="tab" onclick="switchTab('config','hotend')">🌡 Hotend</button>
+    <button class="tab" onclick="switchTab('config','connectie')">📡 Connectie</button>
+  </div>
+  <div class="tab-content active" id="config-nozzle">
+    <div class="card">
+      <div class="sub-title">Nozzle Selectie</div>
+      <div class="form-row cols2">
+        <div>
+          <label>Actieve nozzle</label>
+          <select id="active-nozzle" onchange="updateNozzleInfo()">
+            <option value="0.2">0.2 mm — Ultra detail</option>
+            <option value="0.4" selected>0.4 mm — Standaard (meegeleverd)</option>
+            <option value="0.6">0.6 mm — Snel / mechanisch</option>
+            <option value="0.8">0.8 mm — Draft / groot</option>
+          </select>
+        </div>
+        <div>
+          <label>Nozzle materiaal</label>
+          <select id="nozzle-mat">
+            <option value="brass">Messing (standaard)</option>
+            <option value="steel">Gehard staal (CF/GF)</option>
+            <option value="ruby">Robijn tip (specialty)</option>
+          </select>
+        </div>
+      </div>
+      <div id="nozzle-info-box" class="info-box info"><span class="info-icon">ℹ️</span><span id="nozzle-info-text"></span></div>
+      <div class="sub-title" style="margin-top:16px">Nozzle Vergelijking</div>
+      <table class="slicer-tbl" style="margin-top:8px">
+        <thead><tr><th>Nozzle</th><th>Layer Hoogte</th><th>Print Speed</th><th>Detail</th><th>Snelheid</th><th>Beste voor</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">0.2 mm</td><td>0.05–0.15 mm</td><td>20–40 mm/s</td><td class="hi">⭐⭐⭐⭐⭐</td><td>Langzaam</td><td>Miniaturen, sieraden</td></tr>
+          <tr><td class="row-label">0.4 mm</td><td>0.1–0.25 mm</td><td>40–80 mm/s</td><td class="hi">⭐⭐⭐⭐</td><td>Normaal</td><td>Alles — universeel</td></tr>
+          <tr><td class="row-label">0.6 mm</td><td>0.2–0.35 mm</td><td>60–100 mm/s</td><td class="hi">⭐⭐⭐</td><td>Snel</td><td>Mechanische delen</td></tr>
+          <tr><td class="row-label">0.8 mm</td><td>0.3–0.5 mm</td><td>80–150 mm/s</td><td class="hi">⭐⭐</td><td>Zeer snel</td><td>Grote/ruwe prints</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tab-content" id="config-bed">
+    <div class="card">
+      <div class="sub-title">PEI Magnetisch Bed</div>
+      <div class="info-box warn"><span class="info-icon">⚠️</span><span>Reinig het PEI-bed ALTIJD met isopropanol 99% voor gebruik. Geen vingerafdrukken — vet verslechtert de hechting drastisch.</span></div>
+      <div class="info-box danger"><span class="info-icon">🚨</span><span>PETG hecht TE STERK aan PEI — gebruik altijd hairspray of een scheidmiddel. Anders trek je het PEI-oppervlak los bij het verwijderen.</span></div>
+      <div class="form-row cols2" style="margin-top:14px">
+        <div><label>Bed temperatuur instellen (°C)</label><input type="number" id="bed-temp-input" min="0" max="120" value="60" oninput="updateBedInfo()"><div id="bed-tip" style="font-size:11px;color:var(--muted);margin-top:5px"></div></div>
+        <div>
+          <label>Hechting middel</label>
+          <select>
+            <option>Geen (PEI direct) — PLA, ABS, Nylon</option>
+            <option>Hairspray — PETG, PC</option>
+            <option>PVA-lijm stift — Nylon, HIPS</option>
+            <option>ABS-slurry — ABS, ASA</option>
+            <option>Scheidmiddel spray — PETG</option>
+          </select>
+        </div>
+      </div>
+      <div class="sub-title" style="margin-top:14px">Bed Temperatuurgids</div>
+      <table class="slicer-tbl"><thead><tr><th>Filament</th><th>Min Bed</th><th>Ideaal</th><th>Max</th><th>Hechting Tip</th></tr></thead><tbody>
+        <tr><td class="row-label">PLA</td><td>0°C</td><td class="hi">55°C</td><td>65°C</td><td>PEI direct, geen toevoeging nodig</td></tr>
+        <tr><td class="row-label">PLA+</td><td>50°C</td><td class="hi">60°C</td><td>70°C</td><td>PEI direct, iets hogere temp dan PLA</td></tr>
+        <tr><td class="row-label">PETG</td><td>65°C</td><td class="hi">75°C</td><td>85°C</td><td>⚠ Scheidmiddel verplicht op PEI!</td></tr>
+        <tr><td class="row-label">ABS</td><td>90°C</td><td class="hi">105°C</td><td>115°C</td><td>ABS-slurry of PEI direct + brim</td></tr>
+        <tr><td class="row-label">TPU</td><td>0°C</td><td class="hi">40°C</td><td>60°C</td><td>PEI direct, langzame eerste laag</td></tr>
+        <tr><td class="row-label">Nylon</td><td>70°C</td><td class="hi">80°C</td><td>90°C</td><td>PVA-lijm of hairspray + brim</td></tr>
+        <tr><td class="row-label">PC</td><td>100°C</td><td class="hi">110°C</td><td>120°C</td><td>PC-slurry of hairspray + raft</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="tab-content" id="config-hotend">
+    <div class="card">
+      <div class="sub-title">Hotend Informatie</div>
+      <div class="info-box info"><span class="info-icon">🌡</span><span>De U1 heeft standaard een all-metal hotend met max 300°C. Bij temp &gt;260°C is een PTFE-vrije hotend vereist. Check je specifieke versie.</span></div>
+      <table class="slicer-tbl" style="margin-top:12px"><thead><tr><th>Hotend Type</th><th>Max Temp</th><th>PTFE Tube</th><th>Geschikt voor</th></tr></thead><tbody>
+        <tr><td class="row-label">Standaard (PTFE)</td><td>250°C</td><td>Tot in nozzle</td><td>PLA, PLA+, PETG, TPU, Flex</td></tr>
+        <tr><td class="row-label">All-Metal</td><td class="hi">300°C</td><td>Boven hotend</td><td>Alles incl. ABS, Nylon, PC, CF</td></tr>
+      </tbody></table>
+      <div class="info-box warn" style="margin-top:12px"><span class="info-icon">⚠️</span><span>Voor specialty filamenten (CF, GF) is een <strong>hardstalen nozzle</strong> vereist. Messing nozzles slijten snel bij schurende vulstoffen.</span></div>
+    </div>
+  </div>
+  <div class="tab-content" id="config-connectie">
+    <div class="card">
+      <div class="sub-title">Connectie & Slicer</div>
+      <div class="card-grid cols2" style="margin-bottom:14px">
+        <div class="card" style="background:var(--bg3)"><div style="font-weight:700;margin-bottom:6px">📡 Wi-Fi</div><div style="font-size:12px;color:var(--muted)">Verbind via Luban → draadloos versturen. Zorg dat printer en PC op zelfde netwerk zitten.</div></div>
+        <div class="card" style="background:var(--bg3)"><div style="font-weight:700;margin-bottom:6px">💾 USB</div><div style="font-size:12px;color:var(--muted)">Sla .gcode op USB-stick op. Meest betrouwbare methode voor lange prints.</div></div>
+      </div>
+      <div class="sub-title">Aanbevolen Slicers</div>
+      <div class="card-grid cols3">
+        <div class="card" style="background:var(--bg3);text-align:center"><div style="font-size:24px">🟦</div><div style="font-weight:700;font-size:13px;margin:6px 0">Luban</div><div style="font-size:11px;color:var(--muted)">Officieel, beginner-friendly, gratis</div><div class="badge badge-green" style="margin-top:8px">Aanbevolen</div></div>
+        <div class="card" style="background:var(--bg3);text-align:center"><div style="font-size:24px">🟧</div><div style="font-weight:700;font-size:13px;margin:6px 0">Cura</div><div style="font-size:11px;color:var(--muted)">Krachtig, meer controle, gratis</div><div class="badge badge-cyan" style="margin-top:8px">Gevorderd</div></div>
+        <div class="card" style="background:var(--bg3);text-align:center"><div style="font-size:24px">🟥</div><div style="font-weight:700;font-size:13px;margin:6px 0">PrusaSlicer</div><div style="font-size:11px;color:var(--muted)">Professioneel, veel profielen, gratis</div><div class="badge badge-purple" style="margin-top:8px">Expert</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ FILAMENTEN ════ -->
+<div class="section" id="sec-filamenten">
+  <div class="page-title">🧵 Filamenten & Materialen</div>
+  <div class="page-sub">Alle 11 compatibele filamenten met volledige specificaties</div>
+  <div class="form-row cols2" style="margin-bottom:16px">
+    <div><label>Filter op niveau</label>
+      <select onchange="filterFilaments(this.value)">
+        <option value="all">Alle niveaus</option>
+        <option value="beginner">Beginner</option>
+        <option value="gevorderd">Gevorderd</option>
+        <option value="expert">Expert</option>
+      </select>
+    </div>
+    <div><label>Zoek filament</label><input type="text" placeholder="Typ filamentnaam..." oninput="searchFilaments(this.value)"></div>
+  </div>
+  <div id="filament-container"></div>
+</div>
+
+<!-- ════ SCENARIO ════ -->
+<div class="section" id="sec-scenario">
+  <div class="page-title">🌡 Scenario & Risico-calculator</div>
+  <div class="page-sub">Bereken jouw printrisico op basis van omgeving en materiaal</div>
+  <div class="scenario-panel">
+    <div>
+      <div class="card">
+        <div class="sub-title">🌍 Omgevingsfactoren</div>
+        <div class="slider-wrap">
+          <div class="slider-header"><label>Kamertemperatuur</label><span class="slider-val" id="val-kamertemp">22°C</span></div>
+          <input type="range" min="10" max="40" value="22" id="sl-kamertemp" oninput="updateScenario()">
+        </div>
+        <div class="slider-wrap">
+          <div class="slider-header"><label>Luchtvochtigheid</label><span class="slider-val" id="val-vocht">45%</span></div>
+          <input type="range" min="20" max="90" value="45" id="sl-vocht" oninput="updateScenario()">
+        </div>
+        <div class="slider-wrap">
+          <div class="slider-header"><label>Tocht / luchtstroom</label><span class="slider-val" id="val-tocht">Geen</span></div>
+          <input type="range" min="0" max="3" value="0" step="1" id="sl-tocht" oninput="updateScenario()">
+        </div>
+        <div class="form-row" style="margin-top:8px">
+          <div>
+            <label>Enclosure status</label>
+            <select id="sel-enclosure" onchange="updateScenario()">
+              <option value="open">Open (geen enclosure)</option>
+              <option value="partial">Gedeeltelijk gesloten</option>
+              <option value="closed">Volledig gesloten ✓</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:0">
+        <div class="sub-title">🧵 Materiaal & Print</div>
+        <div class="form-row">
+          <div>
+            <label>Geselecteerd filament</label>
+            <select id="sel-filament" onchange="updateScenario()">
+              <option value="pla">PLA</option>
+              <option value="plap">PLA+</option>
+              <option value="petg">PETG</option>
+              <option value="abs">ABS</option>
+              <option value="tpu">TPU</option>
+              <option value="nylon">Nylon</option>
+              <option value="pc">PC (Polycarbonaat)</option>
+              <option value="pva">PVA</option>
+              <option value="hips">HIPS</option>
+              <option value="flex">Flex (95A)</option>
+              <option value="specialty">Specialty (CF/GF)</option>
+            </select>
+          </div>
+          <div>
+            <label>Filament staat</label>
+            <select id="sel-filstaat" onchange="updateScenario()">
+              <option value="dry">Droog (ideaal)</option>
+              <option value="ok">Normaal bewaard</option>
+              <option value="wet">Mogelijk vochtig</option>
+              <option value="wet2">Duidelijk nat (sissend)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row cols2">
+          <div>
+            <label>Nozzle diameter</label>
+            <select id="sel-nozzle-scen" onchange="updateScenario()">
+              <option value="0.2">0.2 mm</option>
+              <option value="0.4" selected>0.4 mm</option>
+              <option value="0.6">0.6 mm</option>
+              <option value="0.8">0.8 mm</option>
+            </select>
+          </div>
+          <div>
+            <label>Model complexiteit</label>
+            <select id="sel-complex" onchange="updateScenario()">
+              <option value="simple">Eenvoudig (kubus)</option>
+              <option value="medium">Gemiddeld</option>
+              <option value="complex">Complex (veel overhangs)</option>
+              <option value="extreme">Extreem (supports overal)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="risk-meter">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px;text-transform:uppercase">Risicoscore</div>
+            <div class="risk-score" id="risk-score">0</div>
+            <div style="font-size:12px;color:var(--muted)">/10</div>
+          </div>
+          <div id="risk-badge"></div>
+        </div>
+        <div class="risk-bar-wrap"><div class="risk-bar" id="risk-bar" style="width:0%">0%</div></div>
+        <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between"><span>Laag risico</span><span>Hoog risico</span></div>
+      </div>
+      <div class="card" id="risk-advice" style="margin-top:12px">
+        <div class="sub-title">Advies & Aanpassingen</div>
+        <div id="risk-advice-list"></div>
+      </div>
+      <div class="card" style="margin-top:0">
+        <div class="sub-title">Aanbevolen Instellingen</div>
+        <div id="scenario-settings"></div>
+      </div>
+      <div class="card" style="margin-top:0">
+        <div class="sub-title">Omgeving per Filament</div>
+        <table class="slicer-tbl" id="env-table">
+          <thead><tr><th>Conditie</th><th>Status</th><th>Impact</th></tr></thead>
+          <tbody id="env-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ MODEL ════ -->
+<div class="section" id="sec-model">
+  <div class="page-title">📐 Model Eigenschappen</div>
+  <div class="page-sub">Kies de juiste strategie op basis van jouw modeltype</div>
+  <div class="sub-title">Selecteer kenmerken van jouw model</div>
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px" id="model-tags">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);font-size:13px"><input type="checkbox" onchange="updateModelAdvice()"> Groot vlak onderzijde</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);font-size:13px"><input type="checkbox" onchange="updateModelAdvice()"> Dunne wanden (&lt;1.2mm)</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);font-size:13px"><input type="checkbox" onchange="updateModelAdvice()"> Overhangs &gt;45°</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);font-size:13px"><input type="checkbox" onchange="updateModelAdvice()"> Waterdicht vereist</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);font-size:13px"><input type="checkbox" onchange="updateModelAdvice()"> Complexe structuren</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);font-size:13px"><input type="checkbox" onchange="updateModelAdvice()"> Supports nodig</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);font-size:13px"><input type="checkbox" onchange="updateModelAdvice()"> Mechanisch belast</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);font-size:13px"><input type="checkbox" onchange="updateModelAdvice()"> Hoge temperatuur omgeving</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);font-size:13px"><input type="checkbox" onchange="updateModelAdvice()"> Flexibel / elastisch</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);font-size:13px"><input type="checkbox" onchange="updateModelAdvice()"> Decoratief / fijn detail</label>
+    </div>
+    <div id="model-advice" style="color:var(--muted);font-size:13px">← Selecteer kenmerken om advies te zien</div>
+  </div>
+  <div class="section-title">Model Type Gids</div>
+  <table class="slicer-tbl"><thead><tr><th>Model Type</th><th>Uitdaging</th><th>Filament</th><th>Slicer Tip</th></tr></thead><tbody>
+    <tr><td class="row-label">Groot vlak</td><td>Warping</td><td>PLA, PLA+, PETG</td><td>Brim 8mm, bed 65°C, enclosure</td></tr>
+    <tr><td class="row-label">Dunne wanden</td><td>Breekbaarheid</td><td>PLA+, PETG, TPU</td><td>2 perimeters min, temp -5°C</td></tr>
+    <tr><td class="row-label">Overhangs &gt;45°</td><td>Doorzakken</td><td>PLA + koeling 100%</td><td>Supports, fan max, tree support</td></tr>
+    <tr><td class="row-label">Waterdicht</td><td>Lekkage</td><td>PETG, PLA+</td><td>4+ wanden, 100% infill, overlap 30%</td></tr>
+    <tr><td class="row-label">Complex</td><td>Supports, hechting</td><td>PLA+PETG, PVA support</td><td>Tree supports, PVA/HIPS support</td></tr>
+    <tr><td class="row-label">Mechanisch</td><td>Breuk, slijtage</td><td>Nylon, CF-PLA, ABS</td><td>Infill &gt;40%, gyroid patroon</td></tr>
+    <tr><td class="row-label">Hoge temp</td><td>Vervorming</td><td>ABS, PC, Nylon</td><td>Annealing na print (80–120°C)</td></tr>
+    <tr><td class="row-label">Flexibel</td><td>Extruder jamming</td><td>TPU 85–95A</td><td>Direct drive, 15–25 mm/s</td></tr>
+    <tr><td class="row-label">Detail/decoratief</td><td>Zichtbare lagen</td><td>PLA fijn</td><td>0.1mm layer, 0.2mm nozzle</td></tr>
+  </tbody></table>
+</div>
+
+<!-- ════ SLICER ════ -->
+<div class="section" id="sec-slicer">
+  <div class="page-title">⚡ Slicer Instellingen</div>
+  <div class="page-sub">Optimale parameters per filament en kwaliteitsprofiel</div>
+  <div class="tabs" id="slicer-tabs">
+    <button class="tab active" onclick="switchTab('slicer','params')">📊 Parameters</button>
+    <button class="tab" onclick="switchTab('slicer','profielen')">⭐ Kwaliteitsprofielen</button>
+    <button class="tab" onclick="switchTab('slicer','gcode')">💾 G-code Tips</button>
+  </div>
+  <div class="tab-content active" id="slicer-params">
+    <div class="card">
+      <div class="sub-title">Slicer Parameters per Filament</div>
+      <div style="overflow-x:auto">
+      <table class="slicer-tbl">
+        <thead><tr><th>Instelling</th><th>PLA</th><th>PLA+</th><th>PETG</th><th>ABS</th><th>TPU</th><th>Nylon</th><th>PC</th><th>Flex</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">Layer hoogte</td><td>0.1–0.2</td><td>0.1–0.25</td><td>0.15–0.25</td><td>0.15–0.25</td><td>0.15–0.25</td><td>0.15–0.25</td><td>0.15–0.3</td><td>0.15–0.25</td></tr>
+          <tr><td class="row-label">Nozzle temp</td><td class="hi">200°C</td><td class="hi">215°C</td><td class="hi">240°C</td><td class="hi">245°C</td><td class="hi">230°C</td><td class="hi">255°C</td><td class="hi">285°C</td><td class="hi">225°C</td></tr>
+          <tr><td class="row-label">Bed temp</td><td class="hi">55°C</td><td class="hi">60°C</td><td class="hi">75°C</td><td class="hi">105°C</td><td class="hi">40°C</td><td class="hi">80°C</td><td class="hi">110°C</td><td class="hi">45°C</td></tr>
+          <tr><td class="row-label">Fan %</td><td>100%</td><td>80–100%</td><td>30–50%</td><td>0–10%</td><td>50–80%</td><td>20–40%</td><td>0–10%</td><td>50–80%</td></tr>
+          <tr><td class="row-label">Print speed</td><td>60 mm/s</td><td>55 mm/s</td><td>45 mm/s</td><td>40 mm/s</td><td>20 mm/s</td><td>40 mm/s</td><td>30 mm/s</td><td>22 mm/s</td></tr>
+          <tr><td class="row-label">Eerste laag</td><td>20 mm/s</td><td>20 mm/s</td><td>15 mm/s</td><td>15 mm/s</td><td>10 mm/s</td><td>15 mm/s</td><td>10 mm/s</td><td>10 mm/s</td></tr>
+          <tr><td class="row-label">Retractie</td><td>5–6 mm</td><td>5–6 mm</td><td>4–6 mm</td><td>5–7 mm</td><td>0–1 mm</td><td>4–6 mm</td><td>5–7 mm</td><td>0–1 mm</td></tr>
+          <tr><td class="row-label">Infill %</td><td>15–25%</td><td>20–40%</td><td>20–40%</td><td>20–40%</td><td>25–50%</td><td>30–50%</td><td>40–60%</td><td>25–50%</td></tr>
+          <tr><td class="row-label">Infill patroon</td><td>Grid</td><td>Gyroid</td><td>Gyroid</td><td>Gyroid</td><td>Concentric</td><td>Gyroid</td><td>Gyroid</td><td>Concentric</td></tr>
+          <tr><td class="row-label">Wand dikte</td><td>1.2 mm</td><td>1.6 mm</td><td>1.6 mm</td><td>2.0 mm</td><td>1.6 mm</td><td>2.0 mm</td><td>2.4 mm</td><td>1.6 mm</td></tr>
+          <tr><td class="row-label">Brim / Raft</td><td>Opt.</td><td>Opt.</td><td>Brim</td><td>Brim+Raft</td><td>Brim</td><td>Brim+Raft</td><td>Raft</td><td>Brim</td></tr>
+          <tr><td class="row-label">Enclosure</td><td>❌</td><td>❌</td><td>❌</td><td class="hi">✅ Verplicht</td><td>❌</td><td>⚠ Aanbev.</td><td class="hi">✅ Verplicht</td><td>❌</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="slicer-profielen">
+    <div class="card-grid cols2" style="margin-top:4px">
+      <div class="card"><div style="font-size:24px;margin-bottom:8px">🔬</div><div style="font-weight:700;font-size:15px;color:var(--cyan)">Ultra Detail</div><div class="badge badge-cyan" style="margin:6px 0">0.05 mm layer</div><table class="slicer-tbl" style="margin-top:10px"><tbody><tr><td class="row-label">Layer hoogte</td><td>0.05 mm</td></tr><tr><td class="row-label">Print speed</td><td>20 mm/s</td></tr><tr><td class="row-label">Nozzle</td><td>0.2 mm</td></tr><tr><td class="row-label">Printtijd</td><td>5–10× langer</td></tr><tr><td class="row-label">Beste voor</td><td>Miniaturen, sieraden</td></tr></tbody></table></div>
+      <div class="card"><div style="font-size:24px;margin-bottom:8px">⭐</div><div style="font-weight:700;font-size:15px;color:var(--green)">Hoge Kwaliteit</div><div class="badge badge-green" style="margin:6px 0">0.1 mm layer</div><table class="slicer-tbl" style="margin-top:10px"><tbody><tr><td class="row-label">Layer hoogte</td><td>0.1 mm</td></tr><tr><td class="row-label">Print speed</td><td>40 mm/s</td></tr><tr><td class="row-label">Nozzle</td><td>0.4 mm</td></tr><tr><td class="row-label">Printtijd</td><td>2–3× langer</td></tr><tr><td class="row-label">Beste voor</td><td>Cadeaus, toon modellen</td></tr></tbody></table></div>
+      <div class="card"><div style="font-size:24px;margin-bottom:8px">⚡</div><div style="font-weight:700;font-size:15px;color:var(--yellow)">Standaard</div><div class="badge badge-yellow" style="margin:6px 0">0.15–0.2 mm layer</div><table class="slicer-tbl" style="margin-top:10px"><tbody><tr><td class="row-label">Layer hoogte</td><td>0.15–0.2 mm</td></tr><tr><td class="row-label">Print speed</td><td>60 mm/s</td></tr><tr><td class="row-label">Nozzle</td><td>0.4 mm</td></tr><tr><td class="row-label">Printtijd</td><td>Normaal</td></tr><tr><td class="row-label">Beste voor</td><td>Dagelijks gebruik</td></tr></tbody></table></div>
+      <div class="card"><div style="font-size:24px;margin-bottom:8px">🚀</div><div style="font-weight:700;font-size:15px;color:var(--orange)">Draft / Snel</div><div class="badge badge-orange" style="margin:6px 0">0.3–0.35 mm layer</div><table class="slicer-tbl" style="margin-top:10px"><tbody><tr><td class="row-label">Layer hoogte</td><td>0.3–0.35 mm</td></tr><tr><td class="row-label">Print speed</td><td>100–150 mm/s</td></tr><tr><td class="row-label">Nozzle</td><td>0.6–0.8 mm</td></tr><tr><td class="row-label">Printtijd</td><td>60–70% sneller</td></tr><tr><td class="row-label">Beste voor</td><td>Prototypen, tests</td></tr></tbody></table></div>
+    </div>
+  </div>
+  <div class="tab-content" id="slicer-gcode">
+    <div class="card">
+      <div class="sub-title">Handige G-code commando's</div>
+      <table class="slicer-tbl"><thead><tr><th>Commando</th><th>Functie</th><th>Voorbeeld</th></tr></thead><tbody>
+        <tr><td class="row-label" style="font-family:var(--mono)">M104 S200</td><td>Nozzle temp instellen</td><td>Opwarmen naar 200°C</td></tr>
+        <tr><td class="row-label" style="font-family:var(--mono)">M140 S60</td><td>Bed temp instellen</td><td>Bed naar 60°C</td></tr>
+        <tr><td class="row-label" style="font-family:var(--mono)">M600</td><td>Filament wisselen</td><td>Pauze voor kleurwissel</td></tr>
+        <tr><td class="row-label" style="font-family:var(--mono)">G28</td><td>Home alle assen</td><td>Begin sequence</td></tr>
+        <tr><td class="row-label" style="font-family:var(--mono)">M92 E415</td><td>E-steps instellen</td><td>Extruder kalibratie</td></tr>
+        <tr><td class="row-label" style="font-family:var(--mono)">G29</td><td>Auto bed leveling</td><td>Mesh meting starten</td></tr>
+        <tr><td class="row-label" style="font-family:var(--mono)">M106 S255</td><td>Koeling fan aan (100%)</td><td>Fan volledig aan</td></tr>
+        <tr><td class="row-label" style="font-family:var(--mono)">M107</td><td>Koeling fan uit</td><td>Fan uitschakelen</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TROUBLESHOOTING ════ -->
+<div class="section" id="sec-trouble">
+  <div class="page-title">🔧 Troubleshooting</div>
+  <div class="page-sub">Klik op een probleem voor diagnose en oplossingen</div>
+  <div id="trouble-container"></div>
+</div>
+
+<!-- ════ LOGBOEK ════ -->
+<div class="section" id="sec-logboek">
+  <div class="page-title">📋 Printlogboek</div>
+  <div class="page-sub">Houd al je prints bij voor betere resultaten</div>
+  <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="addLog()">+ Nieuwe Print</button>
+    <button class="btn btn-ghost" onclick="exportLog()">⬇ Exporteer als tekst</button>
+    <button class="btn btn-danger" onclick="clearLog()">🗑 Alles wissen</button>
+  </div>
+  <div id="log-container">
+    <div style="color:var(--muted);font-size:13px;text-align:center;padding:40px">Nog geen prints gelogd. Klik op "+ Nieuwe Print" om te beginnen.</div>
+  </div>
+</div>
+
+<!-- ════ ONDERHOUD ════ -->
+<div class="section" id="sec-onderhoud">
+  <div class="page-title">🛠 Onderhoud & Veiligheid</div>
+  <div class="page-sub">U1-specifiek onderhoudsschema met kleurcodes en checkboxes</div>
+  <div class="card-grid cols4" style="margin-bottom:20px">
+    <div class="stat-box" style="border-color:rgba(255,208,96,.3)"><div class="stat-num" style="color:var(--yellow);font-size:22px">🟡</div><div class="stat-label">Dagelijks</div></div>
+    <div class="stat-box" style="border-color:rgba(0,229,160,.3)"><div class="stat-num" style="color:var(--green);font-size:22px">🟢</div><div class="stat-label">Wekelijks</div></div>
+    <div class="stat-box" style="border-color:rgba(59,130,246,.3)"><div class="stat-num" style="color:var(--blue);font-size:22px">🔵</div><div class="stat-label">Maandelijks</div></div>
+    <div class="stat-box" style="border-color:rgba(168,85,247,.3)"><div class="stat-num" style="color:var(--purple);font-size:22px">🟣</div><div class="stat-label">3–12 maanden</div></div>
+  </div>
+  <div id="maint-container"></div>
+  <div class="section-title">⚠ Veiligheid</div>
+  <div class="card">
+    <div class="info-box danger"><span class="info-icon">🫁</span><span><strong>ABS & PC dampen zijn schadelijk.</strong> Print altijd in een goed geventileerde ruimte of gebruik een luchtfilter (HEPA + actief kool).</span></div>
+    <div class="info-box danger"><span class="info-icon">🔥</span><span><strong>Nooit onbeheerd laten</strong> bij ABS, PC of Nylon prints op hoge temperatuur. Gebruik bij voorkeur een rookmelder in de ruimte.</span></div>
+    <div class="info-box warn"><span class="info-icon">👦</span><span><strong>Kinderen en huisdieren</strong> weg houden van het printgebied. De nozzle bereikt tot 300°C.</span></div>
+    <div class="info-box warn"><span class="info-icon">💧</span><span><strong>Nooit water gebruiken</strong> bij een brandende printer. Gebruik CO2 of een poederblussers.</span></div>
+    <div class="info-box info"><span class="info-icon">🔌</span><span>Schakel de printer volledig uit (niet slaapstand) bij lange pauzes of onweer.</span></div>
+  </div>
+</div>
+
+<!-- ════ WIKI ════ -->
+<div class="section" id="sec-wiki">
+  <div class="page-title">🌐 Wiki & Referenties</div>
+  <div class="page-sub">Officiële bronnen, tutorials en filamentdatabases</div>
+  <div class="sub-title">Officiële Snapmaker Bronnen</div>
+  <a href="https://wiki.snapmaker.com" target="_blank" class="wiki-link"><span class="wl-icon">📖</span><div class="wl-info"><div class="wl-title">Snapmaker U1 Wiki</div><div class="wl-url">wiki.snapmaker.com</div></div><span class="wl-arrow">→</span></a>
+  <a href="https://support.snapmaker.com" target="_blank" class="wiki-link"><span class="wl-icon">🎧</span><div class="wl-info"><div class="wl-title">Snapmaker Support Center</div><div class="wl-url">support.snapmaker.com</div></div><span class="wl-arrow">→</span></a>
+  <a href="https://snapmaker.com/luban" target="_blank" class="wiki-link"><span class="wl-icon">💾</span><div class="wl-info"><div class="wl-title">Luban Slicer Download</div><div class="wl-url">snapmaker.com/luban</div></div><span class="wl-arrow">→</span></a>
+  <a href="https://github.com/Snapmaker" target="_blank" class="wiki-link"><span class="wl-icon">💻</span><div class="wl-info"><div class="wl-title">Firmware (GitHub)</div><div class="wl-url">github.com/Snapmaker</div></div><span class="wl-arrow">→</span></a>
+  <a href="https://forum.snapmaker.com" target="_blank" class="wiki-link"><span class="wl-icon">💬</span><div class="wl-info"><div class="wl-title">Snapmaker Community Forum</div><div class="wl-url">forum.snapmaker.com</div></div><span class="wl-arrow">→</span></a>
+  <a href="https://shop.snapmaker.com" target="_blank" class="wiki-link"><span class="wl-icon">🛒</span><div class="wl-info"><div class="wl-title">Snapmaker Shop (onderdelen)</div><div class="wl-url">shop.snapmaker.com</div></div><span class="wl-arrow">→</span></a>
+  <div class="sub-title" style="margin-top:20px">Modellen & Bestanden</div>
+  <a href="https://www.thingiverse.com" target="_blank" class="wiki-link"><span class="wl-icon">🖼</span><div class="wl-info"><div class="wl-title">Thingiverse</div><div class="wl-url">thingiverse.com — Gratis 3D modellen</div></div><span class="wl-arrow">→</span></a>
+  <a href="https://www.printables.com" target="_blank" class="wiki-link"><span class="wl-icon">🖨</span><div class="wl-info"><div class="wl-title">Printables</div><div class="wl-url">printables.com — Prusa community modellen</div></div><span class="wl-arrow">→</span></a>
+  <a href="https://makerworld.com" target="_blank" class="wiki-link"><span class="wl-icon">🌍</span><div class="wl-info"><div class="wl-title">MakerWorld</div><div class="wl-url">makerworld.com — Bambu modellen & profielen</div></div><span class="wl-arrow">→</span></a>
+  <div class="sub-title" style="margin-top:20px">Filament Databronnen</div>
+  <a href="https://filamentproperties.com" target="_blank" class="wiki-link"><span class="wl-icon">🧪</span><div class="wl-info"><div class="wl-title">Filament Properties</div><div class="wl-url">filamentproperties.com — Vergelijkingstabellen</div></div><span class="wl-arrow">→</span></a>
+  <a href="https://www.youtube.com/@Snapmaker" target="_blank" class="wiki-link"><span class="wl-icon">🎥</span><div class="wl-info"><div class="wl-title">Snapmaker YouTube</div><div class="wl-url">youtube.com/@Snapmaker — Officiële tutorials</div></div><span class="wl-arrow">→</span></a>
+  <a href="https://www.youtube.com/results?search_query=snapmaker+u1" target="_blank" class="wiki-link"><span class="wl-icon">▶️</span><div class="wl-info"><div class="wl-title">U1 Video Tutorials</div><div class="wl-url">YouTube — Community tutorials</div></div><span class="wl-arrow">→</span></a>
+  <div class="sub-title" style="margin-top:20px">Slicer Handleidingen</div>
+  <a href="https://support.snapmaker.com/hc/en-us/categories/360004105492" target="_blank" class="wiki-link"><span class="wl-icon">📚</span><div class="wl-info"><div class="wl-title">Luban Documentatie</div><div class="wl-url">Officiële Luban handleiding</div></div><span class="wl-arrow">→</span></a>
+  <a href="https://ultimaker.com/software/ultimaker-cura" target="_blank" class="wiki-link"><span class="wl-icon">📱</span><div class="wl-info"><div class="wl-title">Ultimaker Cura Download</div><div class="wl-url">ultimaker.com/cura — Gratis slicer</div></div><span class="wl-arrow">→</span></a>
+  <a href="https://www.prusa3d.com/prusaslicer" target="_blank" class="wiki-link"><span class="wl-icon">🔴</span><div class="wl-info"><div class="wl-title">PrusaSlicer Download</div><div class="wl-url">prusa3d.com/prusaslicer — Professionele slicer</div></div><span class="wl-arrow">→</span></a>
+</div>
+
+</main><!-- /main -->
+</div><!-- /layout -->
+
+<script>
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+function nav(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById('sec-' + id);
+  if (sec) sec.classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(item => {
+    if (item.getAttribute('onclick') && item.getAttribute('onclick').includes("'" + id + "'"))
+      item.classList.add('active');
+  });
+  return false;
+}
+
+function switchTab(group, id) {
+  const container = document.getElementById(group + '-tabs') || document.querySelector('.tabs');
+  document.querySelectorAll('#' + group + '-tabs .tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('[id^="' + group + '-"]').forEach(c => {
+    if (c.classList.contains('tab-content')) c.classList.remove('active');
+  });
+  event.target.classList.add('active');
+  const tc = document.getElementById(group + '-' + id);
+  if (tc) tc.classList.add('active');
+}
+
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const FILAMENTS = [
+  {
+    id:'pla', name:'PLA', sub:'Polylactic Acid', color:'#00e5a0', level:'beginner',
+    nozzle:'190–220°C', bed:'50–60°C', fan:'100%', speed:'40–80 mm/s', enclosure:'Niet nodig', vocht:'Laag risico',
+    risico:'Laag', toepassing:'Prototypen, decoratie, hobbyprojecten',
+    hechting:'PEI direct. Eerste laag 0.2mm, 20mm/s, 55°C bed.',
+    tips:['Goedkoopste en makkelijkste filament voor beginners','Niet geschikt voor hoge temperaturen (vervormt boven 60°C)','Koeling fan altijd op 100% voor betere bridging','Bewaar droog — absorbeert vocht maar minder dan Nylon','Recyclebaar (industrieel compostering)'],
+    warning:null
+  },
+  {
+    id:'plap', name:'PLA+', sub:'Enhanced PLA', color:'#00c8ff', level:'beginner',
+    nozzle:'210–235°C', bed:'55–65°C', fan:'80–100%', speed:'40–70 mm/s', enclosure:'Niet nodig', vocht:'Laag risico',
+    risico:'Laag', toepassing:'Functionele onderdelen, beugels, mechanische delen',
+    hechting:'PEI direct. Iets hogere bedtemp dan PLA.',
+    tips:['Taaier en sterker dan standaard PLA — minder bros','Betere laaghechting door iets hogere temperatuur','Minder kans op breuk bij slagbelasting','Kleine verhoging nozzle temp t.o.v. PLA geeft betere binding','Aanbevolen upgrade van PLA voor gebruik'],
+    warning:null
+  },
+  {
+    id:'petg', name:'PETG', sub:'Polyethylene Terephthalate Glycol', color:'#4f86ff', level:'beginner',
+    nozzle:'230–250°C', bed:'70–85°C', fan:'30–50%', speed:'30–60 mm/s', enclosure:'Niet verplicht', vocht:'Matig — droog bewaren',
+    risico:'Matig', toepassing:'Waterbestendig gebruik, mechanische onderdelen',
+    hechting:'⚠️ SCHEIDMIDDEL op PEI! Hairspray of PEI-release — anders te sterk.',
+    tips:['WAARSCHUWING: Hecht te sterk aan kaal PEI — scheidmiddel verplicht','Waterbestendig en flexibeler dan PLA','Stringing veelvoorkomend — retractie 4-6mm, temp iets lager','Goede chemische bestendigheid','Fan minder dan PLA — anders slechte laaghechting'],
+    warning:'Gebruik ALTIJD een scheidmiddel op PEI bij PETG!'
+  },
+  {
+    id:'abs', name:'ABS', sub:'Acrylonitrile Butadiene Styrene', color:'#ff7340', level:'gevorderd',
+    nozzle:'230–250°C', bed:'95–110°C', fan:'0–20%', speed:'30–50 mm/s', enclosure:'VERPLICHT', vocht:'Matig risico',
+    risico:'Hoog', toepassing:'Auto-onderdelen, elektronica, hittebestendig gebruik',
+    hechting:'ABS-slurry of PEI direct + hoge bedtemp. Brim 8-10mm.',
+    tips:['ENCLOSURE VERPLICHT — tocht veroorzaakt warping en cracking','Sterke dampen — print in goed geventileerde ruimte','Warping risico hoog — raft of brim verplicht','Hittebestendig tot ca. 100°C — ideaal voor auto-interieur','Post-processing met aceton voor glanzende oppervlakken'],
+    warning:'Dampen zijn schadelijk — altijd ventileren! Enclosure verplicht.'
+  },
+  {
+    id:'tpu', name:'TPU', sub:'Thermoplastic Polyurethane', color:'#ffd060', level:'gevorderd',
+    nozzle:'220–240°C', bed:'30–60°C', fan:'50–100%', speed:'15–30 mm/s', enclosure:'Niet nodig', vocht:'Matig risico',
+    risico:'Matig', toepassing:'Flexibele onderdelen, grippers, beschermhoesjes',
+    hechting:'PEI direct. Langzame eerste laag cruciaal.',
+    tips:['Flexibel en elastisch — ideaal voor grippers en hoesjes','ZEER LANGZAAM printen — anders klontering en jamming','Geen of minimale retractie (0–1mm)','Directe extruder werkt beter dan Bowden voor TPU','Shore hardheid 85A–98A: zachter = lastiger te printen'],
+    warning:null
+  },
+  {
+    id:'nylon', name:'Nylon', sub:'PA6 / PA12', color:'#a855f7', level:'gevorderd',
+    nozzle:'240–270°C', bed:'70–90°C', fan:'20–40%', speed:'30–50 mm/s', enclosure:'Aanbevolen', vocht:'HOOG — altijd droog bewaren',
+    risico:'Hoog', toepassing:'Tandwielen, lagers, bevestigingen, technische onderdelen',
+    hechting:'PEI + PVA-lijm of hairspray. Brim verplicht.',
+    tips:['HYGROSKOPISCH — absorbeert vocht binnen uren uit de lucht!','Nat Nylon: sissend geluid, belletjes, slechte kwaliteit','Droog voor gebruik: 70–80°C, 8–12 uur in droogkast','Sterker dan PLA, hittebestendig, chemisch resistent','PA12 makkelijker te printen dan PA6'],
+    warning:'Bewaar ALTIJD vacuüm verpakt. Nat Nylon is onbruikbaar.'
+  },
+  {
+    id:'pc', name:'PC', sub:'Polycarbonaat', color:'#f472b6', level:'expert',
+    nozzle:'270–300°C', bed:'100–120°C', fan:'0–10%', speed:'20–40 mm/s', enclosure:'VERPLICHT', vocht:'Matig–hoog risico',
+    risico:'Zeer hoog', toepassing:'Elektronica-behuizingen, transparante panelen, structurele onderdelen',
+    hechting:'PEI + PC-slurry optioneel. Raft verplicht.',
+    tips:['Sterkste FDM-materiaal — extreem hittebestendig tot 130°C','All-metal hotend VERPLICHT — nozzle temp 270–300°C','Enclosure EN kamer op 40–50°C aanbevolen','Warping risico extreem hoog zonder maatregelen','Transparant mogelijk bij correcte instellingen'],
+    warning:'All-metal hotend verplicht! Geen PTFE boven 260°C gebruiken.'
+  },
+  {
+    id:'pva', name:'PVA', sub:'Polyvinyl Alcohol', color:'#2dd4bf', level:'gevorderd',
+    nozzle:'195–215°C', bed:'45–60°C', fan:'50%', speed:'20–40 mm/s', enclosure:'Niet nodig', vocht:'KRITIEK — lost op in lucht',
+    risico:'Matig', toepassing:'Oplossbaar supportmateriaal voor complexe geometrieën',
+    hechting:'PEI direct. Combineer met PLA.',
+    tips:['Wateroplosbaar — na print model in water, PVA lost op in 1–12 uur','HYGROSKOPISCH — bewaar vacuüm, gebruik onmiddellijk na openen','Alleen combineren met PLA (compatibele temperaturen)','Niet herbruikbaar na langdurige blootstelling aan lucht','Dubbele extruder nodig of handmatig wisselen'],
+    warning:'Bewaar vacuüm — lost op bij contact met vochtige lucht!'
+  },
+  {
+    id:'hips', name:'HIPS', sub:'High Impact Polystyrene', color:'#00e5a0', level:'gevorderd',
+    nozzle:'230–245°C', bed:'90–110°C', fan:'0–20%', speed:'30–50 mm/s', enclosure:'Aanbevolen', vocht:'Laag risico',
+    risico:'Matig', toepassing:'ABS supportmateriaal, hittebestendige onderdelen',
+    hechting:'PEI + hoge bedtemp. Vergelijkbaar met ABS.',
+    tips:['Supportmateriaal voor ABS — lost op in d-Limonene (citrusoplosmiddel)','Goedkoper alternatief voor PVA bij ABS-prints','Limoneen is relatief veilig maar goed ventileren','Zelfstandig ook goed voor hittebestendige prints','Enclosure aanbevolen vanwege hoge bedtemp'],
+    warning:null
+  },
+  {
+    id:'flex', name:'Flex 95A', sub:'Semi-flexibel filament', color:'#ff4466', level:'gevorderd',
+    nozzle:'210–235°C', bed:'30–50°C', fan:'50–80%', speed:'10–25 mm/s', enclosure:'Niet nodig', vocht:'Laag–matig',
+    risico:'Matig', toepassing:'RC-onderdelen, wielen, schokdempers, connectors',
+    hechting:'PEI direct. Eerste laag langzaam en laag.',
+    tips:['Semi-flexibel — harder dan TPU 85A, soepeler dan PETG','Printsnelheid kritiek — te snel = klontering','Geen of minimale retractie gebruiken','Direct drive extruder sterk aanbevolen','Makkelijker dan TPU 85A voor beginners in flexibel printen'],
+    warning:null
+  },
+  {
+    id:'specialty', name:'Specialty', sub:'CF / GF / Glow / Wood / Metal', color:'#6b7aaa', level:'expert',
+    nozzle:'220–280°C (afhankelijk)', bed:'60–110°C', fan:'Afhankelijk basis', speed:'20–50 mm/s', enclosure:'Afhankelijk', vocht:'Afhankelijk van vulstof',
+    risico:'Hoog (nozzle-slijtage)', toepassing:'Luchtvaartontwikkeling, decoratie, race-onderdelen',
+    hechting:'Afhankelijk van basismateriaal.',
+    tips:['Carbon Fiber (CF): Zeer sterk, slijt nozzle snel — hardstalen nozzle VERPLICHT','Glass Fiber (GF): Slijt ook nozzle — hardstalen nozzle vereist','Glow-in-the-Dark: Strontium-vulstof — hardstalen nozzle vereist','Wood PLA: Houtdeeltjes — standaard 0.4mm nozzle voldoende','Metal PLA: Zwaar, fraai — kan nozzle slijten bij hoog percentage'],
+    warning:'CF/GF/Glow: ALTIJD hardstalen nozzle gebruiken!'
+  }
+];
+
+const TROUBLES = [
+  {icon:'🌀', title:'Warping — hoeken lossen los', color:'var(--orange)',
+   causes:['Bedtemperatuur te laag of bed vervuild','Geen brim/raft','Tocht in de ruimte','Te snel afkoelen van print','Verkeerd materiaal zonder enclosure (ABS)'],
+   fixes:['Verhoog bedtemp +5–10°C','Reinig bed met IPA 99% voor elke print','Voeg brim 8–10mm toe in slicer','Sluit deuren/ramen, gebruik enclosure','Voor ABS: enclosure verplicht, fan op 0%'],
+   links:['Snapmaker Wiki: Bed Hechting']},
+  {icon:'🕸', title:'Stringing — draadjes tussen delen', color:'var(--yellow)',
+   causes:['Retractie te laag ingesteld','Printtemperatuur te hoog','Reissnelheid te laag','PETG of flexibel filament','Nat filament'],
+   fixes:['Verhoog retractie in stappen van 0.5mm','Verlaag nozzle temp met 5°C','Verhoog travel speed','Activeer "Wipe on retract" in slicer','Droog filament 65°C voor 4 uur'],
+   links:[]},
+  {icon:'📉', title:'Under-extrusion — te weinig materiaal', color:'var(--red)',
+   causes:['Nozzle gedeeltelijk verstopt','Printsnelheid te hoog','Temperatuur te laag','Beschadigd filament of knoop','PTFE tube beschadigd'],
+   fixes:['Voer cold pull uit (170°C voor PLA)','Verlaag snelheid -10mm/s','Verhoog temp +5°C','Controleer filament op knopen','Controleer PTFE tube'],
+   links:[]},
+  {icon:'💔', title:'Layer delamination — lagen lossen', color:'var(--purple)',
+   causes:['Temperatuur te laag voor materiaal','Fan te hoog bij ABS/PC','Printsnelheid te hoog','Nat filament','Layer hoogte te groot'],
+   fixes:['Verhoog nozzle temp +5°C','Verlaag fan (ABS: 0%, PC: 0%)','Verlaag printsnelheid','Droog filament opnieuw','Verklein layer hoogte'],
+   links:[]},
+  {icon:'🔴', title:'Eerste laag hecht niet', color:'var(--cyan)',
+   causes:['Bed niet gelevel','Nozzle te ver van bed (Z-offset)','Bed vuil (vet, stof)','Eerste laag te snel','Verkeerde bedtemperatuur'],
+   fixes:['Auto-level uitvoeren via Luban','Z-offset aanpassen (-0.1 stappen)','Reinig met IPA 99% — geen vingers!','Verlaag eerste laag snelheid naar 20mm/s','Controleer bedtemp voor filament'],
+   links:[]},
+  {icon:'⛔', title:'Nozzle verstopt (clog)', color:'var(--red)',
+   causes:['Filament verbrand in nozzle','Materiaalwisseling zonder purge','Nat filament','Te lage temp bij filamentwisseling','Schurend filament (CF/GF) met messing nozzle'],
+   fixes:['Cold pull: verhit naar 220°C, koel naar 160°C (PLA), trek snel eruit','Nozzle reinigingsnaald gebruiken','Verhoog temp en purge 50mm+','Vervang nozzle indien nodig','Voor CF/GF: gebruik hardstalen nozzle'],
+   links:[]},
+  {icon:'🌊', title:'Spaghetti print — print mislukt', color:'var(--orange)',
+   causes:['Eerste laag losgelaten mid-print','Filament op','Printerhoofd botst met print','Verkeerde support instellingen'],
+   fixes:['Controleer eerste laag — stop bij problemen','Monitor filamentverbruik vooraf','Verlaag printsnelheid bij complex model','Voeg meer supports toe','Gebruik brim bij grotere modellen'],
+   links:[]},
+  {icon:'💧', title:'Nat filament — bellen en sissend geluid', color:'var(--blue)',
+   causes:['Filament heeft vocht opgenomen','Slechte opslag (open bag)','Hoge luchtvochtigheid in printruimte'],
+   fixes:['Droog filament: PLA 45°C 4u, PETG 65°C 4u, Nylon 70°C 8u, PC 80°C 8u','Bewaar altijd in luchtdichte zak met droogmiddel','Filamentdroogkast aanschaffen (aanbevolen voor Nylon/PC)','Vacuüm bewaarboxen voor langdurige opslag'],
+   links:[]}
+];
+
+const MAINT_SCHEDULE = [
+  {
+    label:'🟡 DAGELIJKS', color:'var(--yellow)', bg:'rgba(255,208,96,.08)', border:'rgba(255,208,96,.25)',
+    items:[
+      {task:'PEI-bed reinigen met IPA 99%', tip:'Geen vingerafdrukken! Vet verslechtert hechting drastisch. Gebruik pluisvrij doekje.'},
+      {task:'Controleer filament op knopen of beschadigingen', tip:'Een knoop mid-print veroorzaakt een mislukte print.'},
+      {task:'Verwijder filamentresten van nozzle (koud)', tip:'Gebruik nooit metalen gereedschap op warme nozzle.'},
+      {task:'Controleer eerste laag kwaliteit', tip:'Blijf altijd bij de printer tijdens de eerste laag.'},
+    ]
+  },
+  {
+    label:'🟢 WEKELIJKS', color:'var(--green)', bg:'rgba(0,229,160,.08)', border:'rgba(0,229,160,.25)',
+    items:[
+      {task:'Reinig printframe van stof en filamentresten', tip:'Gebruik een zachte borstel of perslucht.'},
+      {task:'Controleer alle zichtbare schroeven op losheid', tip:'Vibraties kunnen schroeven losdraaien — gebruik Loctite voor kritieke verbindingen.'},
+      {task:'Smeer lineaire rails (dunne laag siliconenvet)', tip:'Doe alleen siliconenvet of PTFE-spray — geen olie, dat trekt stof aan.'},
+      {task:'Controleer PTFE-tube op beschadigingen of knikken', tip:'Beschadigde PTFE-tube vervangt u direct — veroorzaakt jamming.'},
+      {task:'Controleer bekabeling op slijtage of kinken', tip:'Zeker bij bewegende kabels (hotend) op slijtage letten.'},
+    ]
+  },
+  {
+    label:'🔵 MAANDELIJKS', color:'var(--blue)', bg:'rgba(59,130,246,.08)', border:'rgba(59,130,246,.25)',
+    items:[
+      {task:'Toolhead offset kalibreren via Luban', tip:'Settings → Calibration → Toolhead Offset. Doe dit bij elke wisseling.'},
+      {task:'Auto bed leveling opnieuw uitvoeren', tip:'Doe dit ook na het verplaatsen van de printer.'},
+      {task:'Controleer extruder-tandwiel op slijtage', tip:'Slijtage zichtbaar als poeder of resten bij tandwiel.'},
+      {task:'Reinig koelventilator nozzle met perslucht', tip:'Verstopt ventilator = oververhitting = thermische klap.'},
+      {task:'Controleer firmware-updates via Luban', tip:'Settings → Firmware Update. Maak eerst backup van profielen.'},
+      {task:'Test alle eindschakelaars (X, Y, Z)', tip:'Beweeg assen handmatig naar home en controleer of schakelaar triggert.'},
+    ]
+  },
+  {
+    label:'🟠 3–6 MAANDEN', color:'var(--orange)', bg:'rgba(255,115,64,.08)', border:'rgba(255,115,64,.25)',
+    items:[
+      {task:'Vervang nozzle (standaard messing)', tip:'Messing nozzle slijt na ca. 300–500 uur. Eerder bij CF/GF filament.'},
+      {task:'Dieptereiniging PTFE-tube of vervangen', tip:'PTFE degradeert boven 260°C. Vervang preventief elk half jaar.'},
+      {task:'Smeer stuurmotoren met lagervet', tip:'Gebruik lithiumvet of Superlube. Nooit te veel — vet aantrekken stof.'},
+      {task:'Controleer riemspanning X/Y assen', tip:'Riem moet strak maar niet overgesponnen aanvoelen. Controleer op slijtage.'},
+      {task:'Kalibreer E-steps extruder', tip:'Markeer filament op 10cm, extrudeer 100mm en meet resterende afstand.'},
+    ]
+  },
+  {
+    label:'⚫ 6–12 MAANDEN', color:'#6b7aaa', bg:'rgba(107,122,170,.08)', border:'rgba(107,122,170,.25)',
+    items:[
+      {task:'Vervang PTFE-tube volledig', tip:'Ook als visueel OK — preventief vervangen voorkomt problemen.'},
+      {task:'Controleer PEI-bed oppervlak op slijtage', tip:'Verlies van ruwheid = slechte hechting. Vervang bij blijvende problemen.'},
+      {task:'Volledige dieptereiniging printer', tip:'Demonteer printhead gedeeltelijk voor grondige reiniging.'},
+      {task:'Controleer lineaire rails op speling of slijtage', tip:'Speling veroorzaakt lagere printkwaliteit en ringing.'},
+      {task:'Backup alle custom slicer-profielen', tip:'Exporteer profielen uit Luban/Cura voor veilige opslag.'},
+      {task:'Update alle software: Luban, firmware, drivers', tip:'Maak eerst backup, test daarna met een testprint.'},
+    ]
+  }
+];
+
+const STEPS = [
+  {num:1, title:'Unboxing & Opbouw', color:'#00c8ff',
+   text:'Haal de printer voorzichtig uit de doos. Bewaar verpakkingsmateriaal voor transport. Verwijder alle transportbeveiligingen (tape, schuim). Zet op stabiele, vlakke ondergrond. Sluit voedingskabel aan. Zorg voor goede ventilatie.',
+   checks:['Transportbeveiligingen verwijderd','Op stabiele ondergrond geplaatst','Voedingskabel aangesloten','Ventilatie in orde']},
+  {num:2, title:'Luban Installeren', color:'#00e5a0',
+   text:'Download Luban gratis via snapmaker.com/luban. Installeer op je computer (Windows/Mac/Linux). Open Luban en selecteer de Snapmaker U1 als printer via "Add Machine". Test de verbinding via Wi-Fi of USB.',
+   checks:['Luban gedownload en geïnstalleerd','Snapmaker U1 als printer geselecteerd','Verbinding getest']},
+  {num:3, title:'Bed Leveling', color:'#ffd060',
+   text:'Gebruik auto bed leveling in Luban (Settings → Calibration → Auto Level). De printer meet automatisch het bed op. Na het levelen de Z-offset fijn instellen: nozzle moet licht het bed raken bij de eerste laag. Sla instellingen op.',
+   checks:['Auto-level uitgevoerd via Luban','Z-offset gecheckt','Instellingen opgeslagen']},
+  {num:4, title:'Filament Laden (PLA)', color:'#a855f7',
+   text:'Verwarm nozzle naar 200°C via Luban (Workspace → Heat Nozzle). Knip filament schuin af. Duw het door de PTFE-tube naar de extruder. Houd de extruder-knop ingedrukt en duw totdat je een gelijkmatige streng ziet. Kleur moet helder zijn.',
+   checks:['Nozzle opgewarmd naar 200°C','Filament schuin afgeknipt','Gelijkmatige stroom zichtbaar','Kleur helder en constant']},
+  {num:5, title:'Model Kiezen & Slicen', color:'#ff7340',
+   text:'Download een simpel .STL bestand (bijv. calibratie-kubus 20mm van Thingiverse). Open in Luban, selecteer PLA, kies profiel "Standard" (0.15mm). Klik "Slice" en controleer de preview. Sla op als .gcode.',
+   checks:['STL bestand gedownload','PLA geselecteerd','Standard profiel gekozen','G-code opgeslagen']},
+  {num:6, title:'Eerste Print!', color:'#ff4466',
+   text:'Stuur het G-code bestand naar de printer. Verwarm bed (55°C) en nozzle (200°C). Start de print. BLIJF BIJ DE PRINTER tijdens de eerste laag — dit is het meest kritieke moment. Hecht de eerste laag goed? Dan kun je de rest monitoren.',
+   checks:['G-code verstuurd','Bed en nozzle opgewarmd','Eerste laag gecontroleerd','Print succesvol afgerond']},
+  {num:7, title:'Print Verwijderen', color:'#00e5a0',
+   text:'Wacht tot het bed volledig is afgekoeld (kamertemperatuur). Bij PEI: de print lost bijna vanzelf los als het koud is. Buig de PEI-plaat lichtjes. Gebruik NOOIT scherpe metalen voorwerpen op PEI! Reinig het bed daarna met IPA 99%.',
+   checks:['Gewacht tot bed volledig koud','Print voorzichtig losgemaakt','Bed gereinigd met IPA 99%','Print geïnspecteerd']},
+];
+
+const ONDERDELEN = [
+  {naam:'Nozzle', icon:'🔩', omschrijving:'Het metalen tipje waaruit gesmolten filament komt. Bepaalt detail en snelheid. Standaard 0.4mm messing meegeleverd.'},
+  {naam:'Hotend', icon:'🌡', omschrijving:'Het verwarmingsblok dat het filament smelt. All-metal hotend tot 300°C — geschikt voor vrijwel alle filamenten.'},
+  {naam:'Extruder', icon:'⚙', omschrijving:'Het mechanisme dat het filament naar de nozzle duwt. Constante, gelijkmatige druk is cruciaal voor goede prints.'},
+  {naam:'Print Bed', icon:'🛏', omschrijving:'De plaat waarop je print gebouwd wordt. Moet perfect vlak zijn voor goede hechting. De U1 heeft een magnetisch PEI-bed.'},
+  {naam:'PEI Plaat', icon:'🧲', omschrijving:'De springveer-stalen plaat met PEI-coating. Prints hechten warm, lossen makkelijk los als de plaat koud is.'},
+  {naam:'PTFE Tube', icon:'🔵', omschrijving:'Witte kunststof buis die het filament van extruder naar hotend geleidt. Vervangen bij knikken of beschadiging.'},
+  {naam:'Lineaire Rails', icon:'📏', omschrijving:'De geleidingsrails waarover de printhead beweegt. Smeren met siliconenvet voor soepele en nauwkeurige beweging.'},
+  {naam:'Koelventilator', icon:'💨', omschrijving:'Koelt de print direct na het neerleggen. Cruciaal voor bridging en overhangs. Snelheid verschilt per filament.'},
+];
+
+const BEGRIPPEN = [
+  {term:'Layer / Laag', def:'Elke dunne laag gesmolten plastic die de printer neerlegt. Meer lagen = hogere kwaliteit maar langere printtijd.'},
+  {term:'Infill', def:'De interne vulstructuur van een print. Bepaalt sterkte en gewicht. Percentage: 15% voor decoratie, 40%+ voor mechanische delen.'},
+  {term:'Overhang', def:'Een deel van het model dat over de lucht hangt. Overhangs >45° vereisen supports of speciale koeling.'},
+  {term:'Support', def:'Tijdelijke steunstructuur voor overhangende delen. Na het printen verwijderen. Soms lastig — overweeg PVA of HIPS.'},
+  {term:'Brim', def:'Een extra rand rondom de print op het bed. Verbetert hechting, voorkomt warping. Verwijder na het printen.'},
+  {term:'Raft', def:'Een platform onder de gehele print. Sterkere hechting dan brim, maar meer materiaalverbruik.'},
+  {term:'Warping', def:'Als de hoeken van een print omhoog krullen tijdens het printen. Veroorzaakt door temperatuurverschillen.'},
+  {term:'Stringing', def:'Dunne draadjes tussen delen van de print. Veroorzaakt door te hoge temperatuur of onvoldoende retractie.'},
+  {term:'Retractie', def:'Het terugtrekken van filament tijdens verplaatsingen. Voorkomt stringing. Typisch 4–7mm bij Bowden extruder.'},
+  {term:'G-code', def:'De "taal" die de printer begrijpt. Bevat coördinaten, temperaturen en snelheden. Wordt automatisch gemaakt door slicer.'},
+  {term:'Slicer', def:'Software die een 3D-model omzet naar G-code instructies voor de printer. Luban, Cura en PrusaSlicer zijn populair.'},
+  {term:'Z-offset', def:'De afstand tussen nozzle en bed. Te dicht: nozzle schraaft. Te ver: print hecht niet. Fijn afstellen via Luban.'},
+  {term:'Enclosure', def:'Een behuizing rondom de printer die warmte vasthoudt. Verplicht voor ABS en PC. Vermindert warping.'},
+  {term:'Cold Pull', def:'Reinigingsmethode voor verstopte nozzle. Verhit naar 220°C, koel naar 160°C, trek filament snel eruit.'},
+  {term:'Annealing', def:'Het naverwarmen van een print voor hogere hittebestendigheid. Bijv. PLA 60°C 30min, ABS 80°C 60min.'},
+];
+
+// ══════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ══════════════════════════════════════════════
+function renderFilaments() {
+  const c = document.getElementById('filament-container');
+  c.innerHTML = FILAMENTS.map(f => `
+    <div class="fil-card" id="fil-${f.id}" data-level="${f.level}" onclick="toggleFilament('${f.id}')">
+      <div class="fil-header">
+        <div class="fil-dot" style="background:${f.color}"></div>
+        <div>
+          <div class="fil-name">${f.name}</div>
+          <div class="fil-level">${f.sub}</div>
+        </div>
+        <span class="badge badge-${f.level === 'beginner' ? 'green' : f.level === 'gevorderd' ? 'yellow' : 'red'}">${f.level}</span>
+        <span class="badge badge-${f.risico === 'Laag' ? 'green' : f.risico.includes('Hoog') ? 'red' : 'yellow'}" style="margin-left:6px">Risico: ${f.risico}</span>
+        <span style="margin-left:auto;color:var(--muted);font-size:12px">▼</span>
+      </div>
+      <div class="fil-body" id="filbody-${f.id}">
+        ${f.warning ? `<div class="info-box danger" style="margin-bottom:12px"><span class="info-icon">🚨</span><span>${f.warning}</span></div>` : ''}
+        <div class="fil-specs">
+          <div class="fil-spec"><div class="fil-spec-label">🌡 Nozzle Temp</div><div class="fil-spec-val">${f.nozzle}</div></div>
+          <div class="fil-spec"><div class="fil-spec-label">🛏 Bed Temp</div><div class="fil-spec-val">${f.bed}</div></div>
+          <div class="fil-spec"><div class="fil-spec-label">💨 Fan</div><div class="fil-spec-val">${f.fan}</div></div>
+          <div class="fil-spec"><div class="fil-spec-label">⚡ Print Speed</div><div class="fil-spec-val">${f.speed}</div></div>
+          <div class="fil-spec"><div class="fil-spec-label">🏠 Enclosure</div><div class="fil-spec-val" style="font-size:12px">${f.enclosure}</div></div>
+          <div class="fil-spec"><div class="fil-spec-label">💧 Vochtigheid</div><div class="fil-spec-val" style="font-size:12px">${f.vocht}</div></div>
+        </div>
+        <div style="margin-bottom:12px"><div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Hechting</div>
+          <div class="info-box info" style="margin:0"><span class="info-icon">🛏</span><span style="font-size:13px">${f.hechting}</span></div></div>
+        <div style="margin-bottom:12px"><div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Tips & Aandachtspunten</div>
+          ${f.tips.map(t => `<div style="display:flex;gap:8px;padding:4px 0;font-size:13px"><span style="color:var(--cyan);flex-shrink:0">→</span><span>${t}</span></div>`).join('')}</div>
+        <div><div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Toepassing</div>
+          <div style="font-size:13px;color:var(--text)">${f.toepassing}</div></div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleFilament(id) {
+  const body = document.getElementById('filbody-' + id);
+  body.classList.toggle('open');
+}
+
+function filterFilaments(level) {
+  document.querySelectorAll('.fil-card').forEach(c => {
+    c.style.display = (level === 'all' || c.dataset.level === level) ? 'block' : 'none';
+  });
+}
+
+function searchFilaments(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('.fil-card').forEach(c => {
+    const txt = c.innerText.toLowerCase();
+    c.style.display = txt.includes(q) ? 'block' : 'none';
+  });
+}
+
+function renderTroubles() {
+  const c = document.getElementById('trouble-container');
+  c.innerHTML = TROUBLES.map((t, i) => `
+    <div class="trouble-card" id="tc-${i}">
+      <div class="trouble-header" onclick="toggleTrouble(${i})">
+        <span class="trouble-icon">${t.icon}</span>
+        <span class="trouble-title">${t.title}</span>
+        <span class="badge" style="background:rgba(255,255,255,.05);border:1px solid var(--border2);color:var(--muted);margin-right:8px">${t.causes.length} oorzaken</span>
+        <span class="trouble-arrow">▼</span>
+      </div>
+      <div class="trouble-body">
+        <div class="card-grid cols2" style="margin-top:10px">
+          <div>
+            <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">⚠ Mogelijke Oorzaken</div>
+            <ul class="cause-list">${t.causes.map(c => `<li>${c}</li>`).join('')}</ul>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">✓ Oplossingen</div>
+            <ul class="fix-list">${t.fixes.map(f => `<li>${f}</li>`).join('')}</ul>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleTrouble(i) {
+  const card = document.getElementById('tc-' + i);
+  card.classList.toggle('open');
+}
+
+function renderMaintenance() {
+  const c = document.getElementById('maint-container');
+  c.innerHTML = MAINT_SCHEDULE.map((sched, si) => `
+    <div class="maint-freq" id="mf-${si}">
+      <div class="maint-freq-header" style="background:${sched.bg};border:1px solid ${sched.border};border-radius:10px" onclick="toggleMaint(${si})">
+        <span style="color:${sched.color};font-weight:800">${sched.label}</span>
+        <span style="margin-left:auto;font-size:11px;color:var(--muted)">${sched.items.length} taken ▼</span>
+      </div>
+      <div class="maint-freq-body">
+        ${sched.items.map((item, ii) => `
+          <div class="maint-item" id="mi-${si}-${ii}">
+            <input type="checkbox" onchange="maintCheck(${si},${ii},this)">
+            <div class="maint-item-info">
+              <div class="maint-item-title" id="mit-${si}-${ii}">${item.task}</div>
+              <div class="maint-item-tip">💡 ${item.tip}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function toggleMaint(i) {
+  document.getElementById('mf-' + i).classList.toggle('open');
+}
+
+function maintCheck(si, ii, cb) {
+  const title = document.getElementById('mit-' + si + '-' + ii);
+  if (cb.checked) {
+    title.style.textDecoration = 'line-through';
+    title.style.color = 'var(--muted)';
+  } else {
+    title.style.textDecoration = '';
+    title.style.color = '';
+  }
+  updateMaintCount();
+}
+
+function updateMaintCount() {
+  const total = document.querySelectorAll('.maint-freq-body input[type=checkbox]:checked').length;
+  document.getElementById('maint-count').textContent = total;
+}
+
+function renderSteps() {
+  const c = document.getElementById('steps-container');
+  c.innerHTML = STEPS.map((s, i) => `
+    <div class="step" id="step-${i}">
+      <div class="step-num" style="background:${s.color}">${s.num}</div>
+      <div class="step-body">
+        <div class="step-title">${s.title}</div>
+        <div class="step-text" style="margin-bottom:10px">${s.text}</div>
+        <div>${s.checks.map((ch, ci) => `
+          <div class="check-item" id="ck-${i}-${ci}" onclick="toggleCheck(${i},${ci})">
+            <input type="checkbox" id="chk-${i}-${ci}" onclick="event.stopPropagation();toggleCheck(${i},${ci})">
+            <div><div class="check-label">${ch}</div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+  updateStepsProgress();
+}
+
+function toggleCheck(si, ci) {
+  const cb = document.getElementById('chk-' + si + '-' + ci);
+  const item = document.getElementById('ck-' + si + '-' + ci);
+  cb.checked = !cb.checked;
+  item.classList.toggle('done', cb.checked);
+  updateStepsProgress();
+}
+
+function updateStepsProgress() {
+  const total = document.querySelectorAll('[id^="chk-"]').length;
+  const done = document.querySelectorAll('[id^="chk-"]:checked').length;
+  const el = document.getElementById('steps-progress');
+  if (el) el.textContent = `${done} van ${total} stappen voltooid`;
+}
+
+function resetSteps() {
+  document.querySelectorAll('[id^="chk-"]').forEach(cb => cb.checked = false);
+  document.querySelectorAll('.check-item').forEach(i => i.classList.remove('done'));
+  updateStepsProgress();
+}
+
+function renderOnderdelen() {
+  const g = document.getElementById('onderdelen-grid');
+  g.innerHTML = ONDERDELEN.map(o => `
+    <div class="card" style="display:flex;gap:14px;align-items:flex-start">
+      <div style="font-size:28px;flex-shrink:0">${o.icon}</div>
+      <div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:4px;color:var(--cyan)">${o.naam}</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6">${o.omschrijving}</div>
+      </div>
+    </div>`).join('');
+  const bl = document.getElementById('begrippen-list');
+  bl.innerHTML = BEGRIPPEN.map(b => `
+    <div class="check-item" style="cursor:default">
+      <div style="min-width:160px;font-weight:700;font-size:13px;color:var(--cyan)">${b.term}</div>
+      <div class="check-label">${b.def}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════
+// SCENARIO CALCULATOR
+// ══════════════════════════════════════════════
+const TOCHT_LABELS = ['Geen','Lichte tocht','Matige tocht','Sterke tocht'];
+
+const FIL_RISK = {
+  pla:{base:1, warp:1, vocht:1, abs_encl:false},
+  plap:{base:1, warp:1, vocht:1, abs_encl:false},
+  petg:{base:2, warp:1.5, vocht:1.5, abs_encl:false},
+  abs:{base:4, warp:3, vocht:1.5, abs_encl:true},
+  tpu:{base:2.5, warp:1, vocht:2, abs_encl:false},
+  nylon:{base:4, warp:2, vocht:4, abs_encl:true},
+  pc:{base:6, warp:4, vocht:2, abs_encl:true},
+  pva:{base:2, warp:1, vocht:5, abs_encl:false},
+  hips:{base:3, warp:2, vocht:1, abs_encl:true},
+  flex:{base:2.5, warp:1, vocht:1.5, abs_encl:false},
+  specialty:{base:4, warp:2, vocht:2, abs_encl:false}
+};
+
+function updateScenario() {
+  const temp = parseInt(document.getElementById('sl-kamertemp').value);
+  const vocht = parseInt(document.getElementById('sl-vocht').value);
+  const tocht = parseInt(document.getElementById('sl-tocht').value);
+  const encl = document.getElementById('sel-enclosure').value;
+  const fil = document.getElementById('sel-filament').value;
+  const filstaat = document.getElementById('sel-filstaat').value;
+  const complex = document.getElementById('sel-complex').value;
+
+  document.getElementById('val-kamertemp').textContent = temp + '°C';
+  document.getElementById('val-vocht').textContent = vocht + '%';
+  document.getElementById('val-tocht').textContent = TOCHT_LABELS[tocht];
+
+  const fr = FIL_RISK[fil] || FIL_RISK.pla;
+  let score = fr.base;
+
+  // Temperature
+  if (temp < 16) score += 2;
+  else if (temp < 20) score += 1;
+  else if (temp > 30) score += fr.abs_encl ? -0.5 : 0.5;
+
+  // Humidity
+  const vochtRisk = {dry:0, ok:0.5, wet:fr.vocht * 0.5, wet2:fr.vocht}[filstaat];
+  score += vochtRisk;
+  if (vocht > 70) score += 2;
+  else if (vocht > 55) score += 1;
+
+  // Draft
+  score += tocht * fr.warp * 0.6;
+
+  // Enclosure
+  if (fr.abs_encl && encl === 'open') score += 3;
+  else if (fr.abs_encl && encl === 'partial') score += 1.5;
+  else if (encl === 'closed') score -= 1;
+
+  // Complexity
+  const cx = {simple:0, medium:0.5, complex:1.5, extreme:2.5};
+  score += cx[complex] || 0;
+
+  score = Math.min(10, Math.max(0, score));
+  const pct = Math.round(score * 10);
+
+  document.getElementById('risk-score').textContent = score.toFixed(1);
+  const bar = document.getElementById('risk-bar');
+  bar.style.width = pct + '%';
+  const color = score < 3 ? 'var(--green)' : score < 6 ? 'var(--yellow)' : score < 8 ? 'var(--orange)' : 'var(--red)';
+  bar.style.background = color;
+  bar.textContent = pct + '%';
+
+  const badge = document.getElementById('risk-badge');
+  const levels = [[3,'badge-green','✅ Laag'],[6,'badge-yellow','⚠ Matig'],[8,'badge-orange','🔶 Hoog'],[11,'badge-red','🔴 Kritiek']];
+  const lv = levels.find(l => score < l[0]);
+  badge.innerHTML = `<span class="badge ${lv[1]}" style="font-size:13px;padding:5px 12px">${lv[2]}</span>`;
+
+  // Advice
+  const advice = [];
+  if (temp < 18) advice.push({icon:'🌡', text:'Kamertemperatuur te laag — risico op warping verhoogd. Verwarm de ruimte of gebruik enclosure.'});
+  if (vocht > 60) advice.push({icon:'💧', text:`Luchtvochtigheid hoog (${vocht}%) — droog filament voor gebruik. Nylon en PVA bijzonder gevoelig.`});
+  if (tocht > 1) advice.push({icon:'💨', text:'Tocht aanwezig — sluit ramen/deuren. Gebruik enclosure bij ABS, PC en Nylon.'});
+  if (fr.abs_encl && encl !== 'closed') advice.push({icon:'🏠', text:`${fil.toUpperCase()} vereist een volledig gesloten enclosure. Zonder enclosure sterk verhoogd warping-risico.`});
+  if (['wet','wet2'].includes(filstaat)) advice.push({icon:'🫧', text:'Filament is vochtig — droog het eerst. PLA: 45°C 4u, PETG: 65°C 4u, Nylon: 70°C 8u, PC: 80°C 8u.'});
+  if (score < 2) advice.push({icon:'✅', text:'Uitstekende condities! Ga printen.'});
+
+  const al = document.getElementById('risk-advice-list');
+  al.innerHTML = advice.length ? advice.map(a => `<div class="info-box info" style="margin-bottom:8px"><span class="info-icon">${a.icon}</span><span>${a.text}</span></div>`).join('') : '<div class="info-box success"><span class="info-icon">✅</span><span>Condities zijn goed — geen bijzondere aandachtspunten.</span></div>';
+
+  // Settings
+  const fd = FILAMENTS.find(f => f.id === fil) || FILAMENTS[0];
+  document.getElementById('scenario-settings').innerHTML = `
+    <div class="fil-specs">
+      <div class="fil-spec"><div class="fil-spec-label">Nozzle Temp</div><div class="fil-spec-val">${fd.nozzle}</div></div>
+      <div class="fil-spec"><div class="fil-spec-label">Bed Temp</div><div class="fil-spec-val">${fd.bed}</div></div>
+      <div class="fil-spec"><div class="fil-spec-label">Fan</div><div class="fil-spec-val">${fd.fan}</div></div>
+      <div class="fil-spec"><div class="fil-spec-label">Print Speed</div><div class="fil-spec-val">${fd.speed}</div></div>
+      <div class="fil-spec"><div class="fil-spec-label">Enclosure</div><div class="fil-spec-val" style="font-size:11px">${fd.enclosure}</div></div>
+      <div class="fil-spec"><div class="fil-spec-label">Vochtigheid</div><div class="fil-spec-val" style="font-size:11px">${fd.vocht}</div></div>
+    </div>`;
+
+  // Env table
+  const envRows = [
+    {factor:'Kamertemp', status:temp+'°C', ok: temp>=18&&temp<=28},
+    {factor:'Luchtvochtigheid', status:vocht+'%', ok: vocht<55},
+    {factor:'Tocht', status:TOCHT_LABELS[tocht], ok: tocht===0},
+    {factor:'Enclosure', status:encl, ok: !fr.abs_encl || encl==='closed'},
+    {factor:'Filament staat', status:filstaat, ok: filstaat==='dry'||filstaat==='ok'},
+  ];
+  document.getElementById('env-tbody').innerHTML = envRows.map(r => `
+    <tr>
+      <td class="row-label">${r.factor}</td>
+      <td>${r.status}</td>
+      <td style="color:${r.ok ? 'var(--green)':'var(--red)';font-weight:600}">${r.ok ? '✅ OK':'⚠ Let op'}</td>
+    </tr>`).join('');
+}
+
+// ══════════════════════════════════════════════
+// MODEL ADVICE
+// ══════════════════════════════════════════════
+const MODEL_ADVICE_MAP = [
+  {label:'Groot vlak onderzijde', advice:'Voeg een Brim van 8–10mm toe. Verhoog bedtemp +5°C. Gebruik enclosure bij ABS/PC. Eerste laag snelheid 20mm/s.', fil:'PLA, PLA+, PETG'},
+  {label:'Dunne wanden', advice:'Gebruik 2+ perimeters. Verlaag temp -5°C. Verlaag snelheid. PLA+ of PETG voor meer taaiheid.', fil:'PLA+, PETG, TPU'},
+  {label:'Overhangs >45°', advice:'Voeg tree supports toe. Fan op 100%. Eventueel printtemp -5°C verlagen. Overweeg PVA/HIPS support.', fil:'PLA + koeling, PETG'},
+  {label:'Waterdicht vereist', advice:'4+ wanden, 100% infill, 30% overlap, 0.15mm layer hoogte. Controleer op lekkage in preview.', fil:'PETG, PLA+'},
+  {label:'Complexe structuren', advice:'Gebruik tree supports. Overweeg PVA of HIPS als support. Zorg voor goede koeling.', fil:'PLA+PETG combo, PVA'},
+  {label:'Supports nodig', advice:'Kies tree supports voor complexe geometrieën. PVA: oplossbaar, perfecte oppervlakken. HIPS: voor ABS prints.', fil:'PVA (met PLA), HIPS (met ABS)'},
+  {label:'Mechanisch belast', advice:'Infill >40%, gyroid patroon, 4+ wanden, orientatie op belastingsrichting.', fil:'Nylon, ABS, PLA+, CF-PLA'},
+  {label:'Hoge temperatuur omgeving', advice:'Kies materiaal met hogere Tg. Annealing na het printen verhoogt hittebestendigheid.', fil:'ABS, PC, Nylon'},
+  {label:'Flexibel / elastisch', advice:'TPU 85–95A, directe extruder, snelheid 15–25mm/s, geen retractie, concentric infill.', fil:'TPU, Flex 95A'},
+  {label:'Decoratief / fijn detail', advice:'0.2mm nozzle, 0.05–0.1mm layer hoogte, langzame speed 20–40mm/s, hoge koeling.', fil:'PLA fijn, resin (niet FDM)'},
+];
+
+function updateModelAdvice() {
+  const checks = document.querySelectorAll('#model-tags input[type=checkbox]');
+  const selected = [];
+  checks.forEach((cb, i) => { if (cb.checked) selected.push(MODEL_ADVICE_MAP[i]); });
+  const div = document.getElementById('model-advice');
+  if (!selected.length) {
+    div.innerHTML = '<span style="color:var(--muted)">← Selecteer kenmerken om advies te zien</span>';
+    return;
+  }
+  div.innerHTML = selected.map(s => `
+    <div class="info-box info" style="margin-bottom:8px">
+      <span class="info-icon">📐</span>
+      <div>
+        <strong>${s.label}</strong><br>
+        <span style="font-size:13px">${s.advice}</span><br>
+        <span style="font-size:11px;color:var(--muted)">Aanbevolen filament: ${s.fil}</span>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════
+// NOZZLE INFO
+// ══════════════════════════════════════════════
+const NOZZLE_INFO = {
+  '0.2':'Ultra detail nozzle. Zeer langzame prints (20–40mm/s). Layer hoogte 0.05–0.15mm. Verstopt sneller — gebruik alleen PLA of PETG. Niet voor schurende filamenten.',
+  '0.4':'Standaard nozzle — universeel inzetbaar. Balans tussen snelheid en kwaliteit. Layer hoogte 0.1–0.25mm. Meegeleverd met de U1.',
+  '0.6':'Snellere prints dan 0.4mm. Goed voor mechanische onderdelen. Layer hoogte 0.2–0.35mm. Minder detail maar beduidend sneller.',
+  '0.8':'Maximale snelheid. Draft-kwaliteit prints. Layer hoogte 0.3–0.5mm. Ideaal voor grote prototypen. Minder geschikt voor fijn detail.'
+};
+
+function updateNozzleInfo() {
+  const v = document.getElementById('active-nozzle').value;
+  document.getElementById('nozzle-info-text').textContent = NOZZLE_INFO[v] || '';
+}
+
+function updateBedInfo() {
+  const t = parseInt(document.getElementById('bed-temp-input').value);
+  let tip = '';
+  if (t < 45) tip = 'Lage bedtemp — alleen voor TPU of flexible filamenten zonder verwarming.';
+  else if (t < 65) tip = 'Geschikt voor PLA en PLA+. Goede hechting zonder te veel warping-risico.';
+  else if (t < 80) tip = 'Goed voor PETG. Zorg voor scheidmiddel op PEI bij PETG!';
+  else if (t < 95) tip = 'Hoge bedtemp — voor Nylon. Verwacht langere opwarmtijd.';
+  else if (t < 110) tip = 'Zeer hoge temp — voor ABS, PC. Enclosure verplicht! Wacht tot temp stabiel is.';
+  else tip = 'Maximale bedtemp — voor PC. Thermische handschoenen gebruiken bij aanraken!';
+  document.getElementById('bed-tip').textContent = '💡 ' + tip;
+}
+
+// ══════════════════════════════════════════════
+// LOGBOEK
+// ══════════════════════════════════════════════
+let logs = JSON.parse(localStorage.getItem('u1logs') || '[]');
+
+function addLog() {
+  const id = Date.now();
+  logs.unshift({id, datum:'', filament:'PLA', nozzle:'0.4mm', nozzleTemp:'200', bedTemp:'55', model:'', resultaat:'', opmerkingen:'', done:false});
+  saveLogs();
+  renderLogs();
+}
+
+function removeLog(id) {
+  logs = logs.filter(l => l.id !== id);
+  saveLogs();
+  renderLogs();
+}
+
+function updateLog(id, field, val) {
+  const l = logs.find(l => l.id === id);
+  if (l) { l[field] = val; saveLogs(); }
+  if (field === 'done') renderLogs();
+  document.getElementById('log-count').textContent = logs.length;
+}
+
+function saveLogs() {
+  try { localStorage.setItem('u1logs', JSON.stringify(logs)); } catch(e){}
+}
+
+function clearLog() {
+  if (confirm('Weet je zeker dat je alle logboekentries wilt wissen?')) {
+    logs = [];
+    saveLogs();
+    renderLogs();
+  }
+}
+
+function exportLog() {
+  const txt = logs.map((l, i) => `Print #${i+1}
+Datum: ${l.datum} | Filament: ${l.filament} | Nozzle: ${l.nozzle}
+Nozzle Temp: ${l.nozzleTemp}°C | Bed Temp: ${l.bedTemp}°C
+Model: ${l.model}
+Resultaat: ${l.resultaat}
+Opmerkingen: ${l.opmerkingen}
+Voltooid: ${l.done ? 'Ja' : 'Nee'}
+${'─'.repeat(40)}`).join('\n\n');
+  const blob = new Blob([txt], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'snapmaker_u1_logboek.txt';
+  a.click();
+}
+
+function renderLogs() {
+  const c = document.getElementById('log-container');
+  document.getElementById('log-count').textContent = logs.length;
+  if (!logs.length) {
+    c.innerHTML = '<div style="color:var(--muted);font-size:13px;text-align:center;padding:40px">Nog geen prints gelogd. Klik op "+ Nieuwe Print" om te beginnen.</div>';
+    return;
+  }
+  c.innerHTML = logs.map((l, i) => `
+    <div class="card" style="margin-bottom:12px;${l.done ? 'opacity:.7' : ''}">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <span style="font-weight:700;color:var(--cyan)">Print #${logs.length - i}</span>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;margin:0">
+          <input type="checkbox" ${l.done ? 'checked' : ''} onchange="updateLog(${l.id},'done',this.checked)" style="accent-color:var(--green)">
+          <span style="color:var(--muted)">Voltooid</span>
+        </label>
+        <button class="btn btn-danger" style="margin-left:auto;padding:4px 12px;font-size:12px" onclick="removeLog(${l.id})">🗑</button>
+      </div>
+      <div class="form-row cols3">
+        <div><label>Datum</label><input type="date" value="${l.datum}" onchange="updateLog(${l.id},'datum',this.value)"></div>
+        <div><label>Filament</label><select onchange="updateLog(${l.id},'filament',this.value)">
+          ${['PLA','PLA+','PETG','ABS','TPU','Nylon','PC','PVA','HIPS','Flex 95A','Specialty'].map(f => `<option ${l.filament===f?'selected':''}>${f}</option>`).join('')}
+        </select></div>
+        <div><label>Nozzle Ø</label><select onchange="updateLog(${l.id},'nozzle',this.value)">
+          ${['0.2mm','0.4mm','0.6mm','0.8mm'].map(n => `<option ${l.nozzle===n?'selected':''}>${n}</option>`).join('')}
+        </select></div>
+      </div>
+      <div class="form-row cols2">
+        <div><label>Nozzle Temp (°C)</label><input type="number" value="${l.nozzleTemp}" onchange="updateLog(${l.id},'nozzleTemp',this.value)" min="150" max="310"></div>
+        <div><label>Bed Temp (°C)</label><input type="number" value="${l.bedTemp}" onchange="updateLog(${l.id},'bedTemp',this.value)" min="0" max="120"></div>
+      </div>
+      <div class="form-row cols2">
+        <div><label>Modeltype / Naam</label><input type="text" value="${l.model}" onchange="updateLog(${l.id},'model',this.value)" placeholder="bijv. calibratie-kubus"></div>
+        <div><label>Resultaat</label><select onchange="updateLog(${l.id},'resultaat',this.value)">
+          <option value="">-- Kies resultaat --</option>
+          ${['⭐⭐⭐⭐⭐ Uitstekend','⭐⭐⭐⭐ Goed','⭐⭐⭐ Matig','⭐⭐ Slecht','❌ Mislukt'].map(r => `<option ${l.resultaat===r?'selected':''}>${r}</option>`).join('')}
+        </select></div>
+      </div>
+      <div><label>Opmerkingen / Aanpassingen</label><textarea onchange="updateLog(${l.id},'opmerkingen',this.value)" placeholder="Wat werkte, wat niet, welke aanpassingen...">${l.opmerkingen}</textarea></div>
+    </div>`).join('');
+}
+
+
+// ── SERVICE WORKER ──
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(r => console.log('SW registered:', r.scope))
+      .catch(e => console.log('SW error:', e));
+  });
+}
+
+// ── INSTALL PROMPT ──
+let deferredPrompt;
+const banner = document.getElementById('install-banner');
+const installBtn = document.getElementById('install-btn');
+const closeBtn = document.getElementById('install-close');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  setTimeout(() => { if(banner) banner.classList.add('show'); }, 1500);
+});
+
+if (installBtn) installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  if(banner) banner.classList.remove('show');
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+});
+
+if (closeBtn) closeBtn.addEventListener('click', () => {
+  if(banner) banner.classList.remove('show');
+});
+
+window.addEventListener('appinstalled', () => {
+  if(banner) banner.classList.remove('show');
+  deferredPrompt = null;
+});
+
+// ── OFFLINE INDICATOR ──
+const offlineBar = document.getElementById('offline-bar');
+function updateOnline() {
+  if (offlineBar) offlineBar.style.display = navigator.onLine ? 'none' : 'block';
+}
+window.addEventListener('online', updateOnline);
+window.addEventListener('offline', updateOnline);
+updateOnline();
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+window.onload = function() {
+  renderFilaments();
+  renderTroubles();
+  renderMaintenance();
+  renderSteps();
+  renderOnderdelen();
+  renderLogs();
+  updateScenario();
+  updateNozzleInfo();
+  updateBedInfo();
+  // Open first maint block
+  document.getElementById('mf-0').classList.add('open');
+};
+</script>
+</body>
+</html>
